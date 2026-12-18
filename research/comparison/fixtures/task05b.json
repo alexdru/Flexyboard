@@ -1,0 +1,1618 @@
+{
+  "schema": 1,
+  "note": "Synthetic Task05B trackpad/language fixtures. Absolute dx/dy pixels preserve the original dp step at the same density. All timings are recorded.",
+  "scenarios": [
+    {
+      "id": "trackpad-still-35",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 35
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "ordinarySpace"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-still-200",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "ordinarySpace"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-still-300",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "ordinarySpace"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-still-350",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 350
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "ordinarySpace"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-still-450",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 450
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "ordinarySpace"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-still-800",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 800
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "ordinarySpace"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-still-1200",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "ordinarySpace"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-left",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-right",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": 108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-up",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dy": -160
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-down",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dy": 50
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-multiple",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            },
+            {
+              "at": 600,
+              "dx": 108
+            },
+            {
+              "at": 750,
+              "dx": 0
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-before-hold",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 100,
+              "dx": -108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-after-hold",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-begin-boundary",
+      "initial": "one\ntwo\nthree",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": 300
+            },
+            {
+              "at": 550,
+              "dx": -300
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-end-boundary",
+      "initial": "one\ntwo\nthree",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            },
+            {
+              "at": 600,
+              "dx": 300
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-left-edge",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -510
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-right-edge",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": 510
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-select-all",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dy": -650
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-select-restore",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dy": -650
+            },
+            {
+              "at": 700,
+              "dy": 0
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-cancel",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 800,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ],
+          "cancel": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-hide",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 800,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ],
+          "hide": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-editor-switch",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 800,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "switchEditor"
+        },
+        {
+          "type": "word",
+          "text": "hello "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-selected",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 2,
+          "end": 8
+        },
+        {
+          "type": "trackpad",
+          "duration": 800,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-line-boundary",
+      "initial": "one\ntwo\nthree",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 4,
+          "end": 4
+        },
+        {
+          "type": "trackpad",
+          "duration": 1000,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            },
+            {
+              "at": 650,
+              "dx": 108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "language-rapid-empty",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "rapidLanguages",
+          "count": 20,
+          "settle": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "immediate"
+        },
+        {
+          "type": "word",
+          "text": "ello "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "language-rapid-composing",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "rapidLanguages",
+          "count": 20,
+          "settle": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "immediate"
+        },
+        {
+          "type": "word",
+          "text": "ello "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "language-rapid-undo",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol "
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "rapidLanguages",
+          "count": 20,
+          "settle": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "immediate"
+        },
+        {
+          "type": "word",
+          "text": "ello "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "language-rapid-gesture",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello world"
+        },
+        {
+          "type": "swipe",
+          "direction": "left"
+        },
+        {
+          "type": "rapidLanguages",
+          "count": 20,
+          "settle": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "immediate"
+        },
+        {
+          "type": "word",
+          "text": "ello "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "language-rapid-trackpad",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpad",
+          "duration": 800,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ]
+        },
+        {
+          "type": "rapidLanguages",
+          "count": 20,
+          "settle": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "immediate"
+        },
+        {
+          "type": "word",
+          "text": "ello "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    },
+    {
+      "id": "language-roundtrip",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello "
+        },
+        {
+          "type": "language",
+          "wait": 0,
+          "settle": 0
+        },
+        {
+          "type": "ruWord"
+        },
+        {
+          "type": "checkpoint",
+          "name": "russian"
+        },
+        {
+          "type": "language",
+          "wait": 0,
+          "settle": 0
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "english"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "switchEditor"
+        },
+        {
+          "type": "word",
+          "text": "hello "
+        }
+      ]
+    },
+    {
+      "id": "settings-space-1-0-0",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US"
+          ],
+          "languageGesture": false,
+          "typingGesture": false
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "startX": 0.5,
+          "rowY": 0.875,
+          "span": 0.2,
+          "duration": 100
+        },
+        {
+          "type": "checkpoint",
+          "name": "gesture"
+        },
+        {
+          "type": "word",
+          "text": " hello "
+        }
+      ]
+    },
+    {
+      "id": "settings-space-1-0-1",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US"
+          ],
+          "languageGesture": false,
+          "typingGesture": true
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "startX": 0.5,
+          "rowY": 0.875,
+          "span": 0.2,
+          "duration": 100
+        },
+        {
+          "type": "checkpoint",
+          "name": "gesture"
+        },
+        {
+          "type": "word",
+          "text": " hello "
+        }
+      ]
+    },
+    {
+      "id": "settings-space-1-1-0",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US"
+          ],
+          "languageGesture": true,
+          "typingGesture": false
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "startX": 0.5,
+          "rowY": 0.875,
+          "span": 0.2,
+          "duration": 100
+        },
+        {
+          "type": "checkpoint",
+          "name": "gesture"
+        },
+        {
+          "type": "word",
+          "text": " hello "
+        }
+      ]
+    },
+    {
+      "id": "settings-space-1-1-1",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US"
+          ],
+          "languageGesture": true,
+          "typingGesture": true
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "startX": 0.5,
+          "rowY": 0.875,
+          "span": 0.2,
+          "duration": 100
+        },
+        {
+          "type": "checkpoint",
+          "name": "gesture"
+        },
+        {
+          "type": "word",
+          "text": " hello "
+        }
+      ]
+    },
+    {
+      "id": "settings-space-2-0-0",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US",
+            "ru-RU"
+          ],
+          "languageGesture": false,
+          "typingGesture": false
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "startX": 0.5,
+          "rowY": 0.875,
+          "span": 0.2,
+          "duration": 100
+        },
+        {
+          "type": "checkpoint",
+          "name": "gesture"
+        },
+        {
+          "type": "word",
+          "text": " hello "
+        }
+      ]
+    },
+    {
+      "id": "settings-space-2-0-1",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US",
+            "ru-RU"
+          ],
+          "languageGesture": false,
+          "typingGesture": true
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "startX": 0.5,
+          "rowY": 0.875,
+          "span": 0.2,
+          "duration": 100
+        },
+        {
+          "type": "checkpoint",
+          "name": "gesture"
+        },
+        {
+          "type": "word",
+          "text": " hello "
+        }
+      ]
+    },
+    {
+      "id": "settings-space-2-1-0",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US",
+            "ru-RU"
+          ],
+          "languageGesture": true,
+          "typingGesture": false
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "startX": 0.5,
+          "rowY": 0.875,
+          "span": 0.2,
+          "duration": 100
+        },
+        {
+          "type": "checkpoint",
+          "name": "gesture"
+        },
+        {
+          "type": "word",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "settings-space-2-1-1",
+      "only": "flexyboard",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US",
+            "ru-RU"
+          ],
+          "languageGesture": true,
+          "typingGesture": true
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "startX": 0.5,
+          "rowY": 0.875,
+          "span": 0.2,
+          "duration": 100
+        },
+        {
+          "type": "checkpoint",
+          "name": "gesture"
+        },
+        {
+          "type": "word",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "dictionary-learn-en",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "qevzuntral"
+        },
+        {
+          "type": "checkpoint",
+          "name": "beforeCandidate"
+        },
+        {
+          "type": "currentEntered"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterCandidate"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "ruWord"
+        },
+        {
+          "type": "checkpoint",
+          "name": "russianIndependent"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "restoredEnglish"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "checkpoint",
+          "name": "reopened"
+        }
+      ]
+    },
+    {
+      "id": "dictionary-process-restored",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "restored"
+        },
+        {
+          "type": "word",
+          "text": "qevzuntral "
+        },
+        {
+          "type": "checkpoint",
+          "name": "recognized"
+        }
+      ]
+    },
+    {
+      "id": "dictionary-password",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "field",
+          "password": true
+        },
+        {
+          "type": "word",
+          "text": "zulqentrax"
+        },
+        {
+          "type": "checkpoint",
+          "name": "typed"
+        },
+        {
+          "type": "currentEntered"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterCandidate"
+        },
+        {
+          "type": "trackpad",
+          "duration": 800,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "trackpad"
+        },
+        {
+          "type": "field"
+        },
+        {
+          "type": "checkpoint",
+          "name": "normal"
+        }
+      ]
+    },
+    {
+      "id": "dictionary-noLearning",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "field",
+          "noLearning": true
+        },
+        {
+          "type": "word",
+          "text": "zulqentrax"
+        },
+        {
+          "type": "checkpoint",
+          "name": "typed"
+        },
+        {
+          "type": "currentEntered"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterCandidate"
+        },
+        {
+          "type": "trackpad",
+          "duration": 800,
+          "moves": [
+            {
+              "at": 450,
+              "dx": -108
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "name": "trackpad"
+        },
+        {
+          "type": "field"
+        },
+        {
+          "type": "checkpoint",
+          "name": "normal"
+        }
+      ]
+    },
+    {
+      "id": "dictionary-remove-en",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "beforeRemove"
+        },
+        {
+          "type": "dictionaryRemove"
+        },
+        {
+          "type": "checkpoint",
+          "name": "removed"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "recreated"
+        }
+      ]
+    },
+    {
+      "id": "language-persist-prepare",
+      "only": "flexyboard",
+      "keepSettings": true,
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US",
+            "ru-RU"
+          ],
+          "active": "ru-RU",
+          "languageGesture": true,
+          "typingGesture": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "russian"
+        },
+        {
+          "type": "language",
+          "wait": 0,
+          "settle": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "english"
+        },
+        {
+          "type": "language",
+          "wait": 0,
+          "settle": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "russianAgain"
+        }
+      ]
+    },
+    {
+      "id": "language-persist-restart",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "persistedRussian"
+        },
+        {
+          "type": "ruWord"
+        },
+        {
+          "type": "checkpoint",
+          "name": "typedRussian"
+        },
+        {
+          "type": "settings",
+          "enabled": [
+            "en-US",
+            "ru-RU"
+          ],
+          "active": "en-US"
+        },
+        {
+          "type": "checkpoint",
+          "name": "englishRestored"
+        }
+      ]
+    },
+    {
+      "id": "language-reverse",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "active": "ru-RU"
+        },
+        {
+          "type": "ruWord"
+        },
+        {
+          "type": "language",
+          "wait": 0,
+          "settle": 0
+        },
+        {
+          "type": "word",
+          "text": "hello "
+        },
+        {
+          "type": "checkpoint",
+          "name": "english"
+        },
+        {
+          "type": "language",
+          "wait": 0,
+          "settle": 0
+        },
+        {
+          "type": "ruWord"
+        },
+        {
+          "type": "checkpoint",
+          "name": "russian"
+        }
+      ]
+    },
+    {
+      "id": "dictionary-learn-ru",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "language"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "checkpoint",
+          "name": "beforeCandidate"
+        },
+        {
+          "type": "currentEntered"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterCandidate"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "englishIndependent"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "russianRestored"
+        }
+      ]
+    },
+    {
+      "id": "settings-persist-prepare",
+      "only": "flexyboard",
+      "keepSettings": true,
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "active": "ru-RU",
+          "enabled": [
+            "ru-RU",
+            "en-US"
+          ],
+          "languageGesture": false,
+          "typingGesture": false,
+          "dragHold": true,
+          "backspaceUndo": false,
+          "repeatedPunctuation": true,
+          "doubleSpacePunctuation": false
+        },
+        {
+          "type": "checkpoint",
+          "name": "saved"
+        }
+      ]
+    },
+    {
+      "id": "settings-persist-restart",
+      "only": "flexyboard",
+      "keepSettings": true,
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "loaded"
+        },
+        {
+          "type": "settings",
+          "active": "en-US",
+          "enabled": [
+            "en-US",
+            "ru-RU"
+          ],
+          "languageGesture": true,
+          "typingGesture": true,
+          "dragHold": false,
+          "backspaceUndo": true,
+          "repeatedPunctuation": false,
+          "doubleSpacePunctuation": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "restored"
+        }
+      ]
+    },
+    {
+      "id": "trackpad-multitouch",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "trackpadMulti"
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continued"
+        }
+      ]
+    }
+  ]
+}

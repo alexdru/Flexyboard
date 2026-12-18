@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name" translatable="false">Flexyboard</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_ru" translatable="false">Русский</string>
+    <string name="open_settings">Настройки клавиатур</string>
+    <string name="choose_keyboard">Выбрать клавиатуру</string>
+    <string name="verify_resources">Проверить локальные ресурсы</string>
+    <string name="resources_error">Локальные ресурсы недоступны или не прошли проверку.</string>
+    <string name="engine_error">Движок недоступен. Откройте Flexyboard для проверки ресурсов.</string>
+    <string name="select_all">Всё</string><string name="copy">Копия</string>
+    <string name="paste">Вставить</string><string name="cut">Вырезать</string>
+    <string name="cursor">Курсор</string>
+    <string name="test_hint">Тестовое поле Flexyboard</string>
+    <string name="baseline_limits">Popup accents и swipe typing пока недоступны. Используются короткие жесты.</string>
+    <string name="trackpad_title">Flexyboard · курсор</string>
+    <string name="trackpad_select_all">ВЫДЕЛИТЬ ВСЁ</string>
+    <string name="language_gesture">Пробел: жест переключает язык</string>
+    <string name="typing_gesture">Пробел: жест удаляет или добавляет пробел</string>
+    <string name="drag_hold">Удалять при движении и удержании влево</string>
+    <string name="backspace_undo">Backspace отменяет исправление</string>
+    <string name="backspace_undo_help">Выключено по умолчанию. После исправленного слова Backspace сначала удаляет пробел.</string>
+    <string name="repeated_punctuation">Продолжать добавлять пунктуацию</string>
+    <string name="double_space_punctuation">Двойной пробел добавляет точку</string>
+    <string name="language_required">Включите хотя бы один язык</string>
+    <string name="swipe_sensitivity">Чувствительность свайпов</string>
+    <string name="swipe_sensitivity_help">Чем выше чувствительность, тем короче может быть свайп.</string>
+    <string name="swipe_sensitivity_lower">Меньше</string>
+    <string name="swipe_sensitivity_standard">Стандартная</string>
+    <string name="swipe_sensitivity_higher">Больше</string>
+    <string name="autocorrection">Автоисправление</string>
+    <string name="punctuation_settings">Автопунктуация</string>
+    <string name="repeated_punctuation_help">После точки повторные нажатия пробела добавляют знаки препинания.</string>
+    <string name="input_settings_apply">Сохранённые настройки применятся при следующем открытии клавиатуры. Их можно проверить в тестовом поле.</string>
+    <string name="reset_input_settings">Сбросить</string>
+    <string name="input_settings_error">Не удалось сохранить настройки.</string>
+</resources>

@@ -1,0 +1,476 @@
+{
+  "scenarios": [
+    {
+      "id": "gesture-accept-en-on",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": true,
+          "autocorrection": true,
+          "manualWordAdds": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "word",
+          "text": "florptastic"
+        },
+        {
+          "type": "checkpoint",
+          "name": "entered"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSpace"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "secondUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstDown"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "beforeContinuation"
+        },
+        {
+          "type": "word",
+          "text": "florptastic"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSecondWord"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterReopen"
+        }
+      ]
+    },
+    {
+      "id": "gesture-accept-en-off",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": false,
+          "autocorrection": true,
+          "manualWordAdds": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "word",
+          "text": "florptastic"
+        },
+        {
+          "type": "checkpoint",
+          "name": "entered"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSpace"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "secondUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstDown"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "beforeContinuation"
+        },
+        {
+          "type": "word",
+          "text": "florptastic"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSecondWord"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterReopen"
+        }
+      ]
+    },
+    {
+      "id": "gesture-accept-ru-on",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": true,
+          "autocorrection": true,
+          "manualWordAdds": true
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "checkpoint",
+          "name": "entered"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSpace"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "secondUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstDown"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "beforeContinuation"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSecondWord"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterReopen"
+        }
+      ]
+    },
+    {
+      "id": "gesture-accept-ru-off",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": false,
+          "autocorrection": true,
+          "manualWordAdds": true
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "checkpoint",
+          "name": "entered"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSpace"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "secondUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstDown"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "beforeContinuation"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSecondWord"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterReopen"
+        }
+      ]
+    },
+    {
+      "id": "gesture-accept-ru-no-add",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": false,
+          "autocorrection": true,
+          "manualWordAdds": false
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "checkpoint",
+          "name": "entered"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSpace"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "secondUp"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "firstDown"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "beforeContinuation"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterSecondWord"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "afterReopen"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1797 @@
+{
+  "schema": 1,
+  "language": "en-US",
+  "note": "Synthetic fixtures; action coordinates resolve from measured keyboard-specific maps. Results are observations, not golden expectations.",
+  "scenarios": [
+    {
+      "id": "type-center-hello",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello",
+          "mode": "center"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-center-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "keyboard",
+          "mode": "center"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-center-hello-world",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello world",
+          "mode": "center"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-center-today",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "today",
+          "mode": "center"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-center-something",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "something",
+          "mode": "center"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-center-beautiful",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "beautiful",
+          "mode": "center"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-center-application",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "application",
+          "mode": "center"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-center-hello-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello keyboard",
+          "mode": "center"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-fast-hello",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello",
+          "mode": "fast"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-fast-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "keyboard",
+          "mode": "fast"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-fast-hello-world",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello world",
+          "mode": "fast"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-fast-today",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "today",
+          "mode": "fast"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-fast-something",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "something",
+          "mode": "fast"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-fast-beautiful",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "beautiful",
+          "mode": "fast"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-fast-application",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "application",
+          "mode": "fast"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-fast-hello-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello keyboard",
+          "mode": "fast"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-edge-hello",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello",
+          "mode": "edge"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-edge-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "keyboard",
+          "mode": "edge"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-edge-hello-world",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello world",
+          "mode": "edge"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-edge-today",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "today",
+          "mode": "edge"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-edge-something",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "something",
+          "mode": "edge"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-edge-beautiful",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "beautiful",
+          "mode": "edge"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-edge-application",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "application",
+          "mode": "edge"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-edge-hello-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello keyboard",
+          "mode": "edge"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-offset-hello",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello",
+          "mode": "offset"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-offset-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "keyboard",
+          "mode": "offset"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-offset-hello-world",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello world",
+          "mode": "offset"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-offset-today",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "today",
+          "mode": "offset"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-offset-something",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "something",
+          "mode": "offset"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-offset-beautiful",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "beautiful",
+          "mode": "offset"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-offset-application",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "application",
+          "mode": "offset"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "type-offset-hello-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello keyboard",
+          "mode": "offset"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-space"
+        }
+      ]
+    },
+    {
+      "id": "correction-helol",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before-space"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "corrected"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": "e"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "correction-keybaord",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "keybaord"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before-space"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "corrected"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": "e"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "correction-todsy",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "todsy"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before-space"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "corrected"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": "e"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "correction-somethign",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "somethign"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before-space"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "corrected"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": "e"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "correction-beautifil",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "beautifil"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before-space"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "corrected"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": "e"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "correction-applicatoin",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "applicatoin"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before-space"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "corrected"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": "e"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "gesture-left-empty",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-left-corrected",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-left-selected",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-right-empty",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-right-corrected",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-right-selected",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "right",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-up-empty",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-up-corrected",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-up-selected",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "up",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-down-empty",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-down-corrected",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-down-selected",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "swipe",
+          "direction": "down",
+          "duration": 120,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture-left-short",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "span": 0.16
+        }
+      ]
+    },
+    {
+      "id": "gesture-right-short",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right",
+          "duration": 120,
+          "span": 0.16
+        }
+      ]
+    },
+    {
+      "id": "double-space",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "word",
+          "text": "world"
+        }
+      ]
+    },
+    {
+      "id": "enter",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "key",
+          "key": "enter"
+        },
+        {
+          "type": "word",
+          "text": "world"
+        }
+      ]
+    },
+    {
+      "id": "hold-delete",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 800
+        }
+      ]
+    },
+    {
+      "id": "hold-space",
+      "initial": "hello",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 800
+        }
+      ]
+    },
+    {
+      "id": "double-shift",
+      "initial": "",
+      "actions": [
+        {
+          "type": "key",
+          "key": "shift",
+          "interval": 60
+        },
+        {
+          "type": "key",
+          "key": "shift",
+          "interval": 60
+        },
+        {
+          "type": "word",
+          "text": "hello"
+        }
+      ]
+    },
+    {
+      "id": "cancel-letter",
+      "initial": "",
+      "actions": [
+        {
+          "type": "cancel",
+          "key": "h"
+        },
+        {
+          "type": "word",
+          "text": "hello"
+        }
+      ]
+    },
+    {
+      "id": "outside-letter",
+      "initial": "",
+      "actions": [
+        {
+          "type": "outside",
+          "key": "h"
+        },
+        {
+          "type": "word",
+          "text": "hello"
+        }
+      ]
+    },
+    {
+      "id": "partial-selection",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 2,
+          "end": 4
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "external-text",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "external",
+          "text": "today world",
+          "start": 5,
+          "end": 5
+        },
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "cursor-after-correction",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "selection",
+          "start": 2,
+          "end": 2
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "hide-show",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "word",
+          "text": "world"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "editor-switch",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "switchEditor"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "switchEditor"
+        },
+        {
+          "type": "word",
+          "text": "world"
+        }
+      ]
+    },
+    {
+      "id": "copy-cut-paste",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "context",
+          "action": "selectAll"
+        },
+        {
+          "type": "context",
+          "action": "copy"
+        },
+        {
+          "type": "context",
+          "action": "cut"
+        },
+        {
+          "type": "checkpoint",
+          "name": "cut"
+        },
+        {
+          "type": "context",
+          "action": "paste"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "punctuation",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "candidate-tap",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "candidate"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-multitouch-ids-7-2",
+      "initial": "",
+      "actions": [
+        {
+          "type": "multi"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-left-500ms",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "extra-right-500ms",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right",
+          "duration": 500,
+          "span": 0.55
+        }
+      ]
+    },
+    {
+      "id": "extra-hide-show-cycles",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "word",
+          "text": "world"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-language-roundtrip",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "ruWord"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "russian"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-native-word-storage",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "florptastic"
+        },
+        {
+          "type": "currentEntered"
+        },
+        {
+          "type": "checkpoint",
+          "name": "after-native-candidate"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-neighbor-hello",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello",
+          "mode": "neighbor"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-neighbor-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "keyboard",
+          "mode": "neighbor"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-neighbor-hello-world",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello world",
+          "mode": "neighbor"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-neighbor-today",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "today",
+          "mode": "neighbor"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-neighbor-something",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "something",
+          "mode": "neighbor"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-neighbor-beautiful",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "beautiful",
+          "mode": "neighbor"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-neighbor-application",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "application",
+          "mode": "neighbor"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    },
+    {
+      "id": "extra-neighbor-hello-keyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello keyboard",
+          "mode": "neighbor"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        }
+      ]
+    }
+  ]
+}

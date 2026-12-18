@@ -1,0 +1,15 @@
+<resources>
+    <string name="access_shift_ru" translatable="false">Регистр</string>
+    <string name="access_shift_on_ru" translatable="false">Заглавная буква</string>
+    <string name="access_caps_lock_ru" translatable="false">Включён верхний регистр</string>
+    <string name="access_enter_ru" translatable="false">Ввод</string>
+    <string name="access_space_ru" translatable="false">Пробел</string>
+    <string name="access_delete_ru" translatable="false">Удалить назад</string>
+    <string name="access_symbols_ru" translatable="false">Символы</string>
+    <string name="access_more_symbols_ru" translatable="false">Специальные символы</string>
+    <string name="access_numbers_ru" translatable="false">Цифры</string>
+    <string name="access_emoji_ru" translatable="false">Эмодзи</string>
+    <string name="access_letters_ru" translatable="false">Буквы</string>
+    <string name="access_language_ru" translatable="false">Переключить язык</string>
+    <string name="access_hide_ru" translatable="false">Скрыть клавиатуру</string>
+</resources>

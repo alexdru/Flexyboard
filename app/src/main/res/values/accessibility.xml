@@ -1,0 +1,17 @@
+<resources>
+    <string name="access_shift" translatable="false">Shift</string>
+    <string name="access_shift_on" translatable="false">Uppercase</string>
+    <string name="access_caps_lock" translatable="false">Caps Lock</string>
+    <string name="access_enter" translatable="false">Enter</string>
+    <string name="access_space" translatable="false">Space</string>
+    <string name="access_delete" translatable="false">Backspace</string>
+    <string name="access_symbols" translatable="false">Symbols</string>
+    <string name="access_more_symbols" translatable="false">Special symbols</string>
+    <string name="access_numbers" translatable="false">Numbers</string>
+    <string name="access_emoji" translatable="false">Emoji</string>
+    <string name="access_letters" translatable="false">Letters</string>
+    <string name="access_language" translatable="false">Switch language</string>
+    <string name="access_hide" translatable="false">Hide keyboard</string>
+    <item type="id" name="access_cursor_left" />
+    <item type="id" name="access_cursor_right" />
+</resources>

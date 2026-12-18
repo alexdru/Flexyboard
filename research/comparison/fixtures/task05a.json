@@ -1,0 +1,4218 @@
+{
+  "schema": 1,
+  "note": "Synthetic Task05A matrix; observations are separate. No dictionary reset.",
+  "scenarios": [
+    {
+      "id": "parity-punct-hello-direct-r1",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-hello-direct-r2",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-hello-direct-r3",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-hello-space-r1",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-hello-space-r2",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-hello-space-r3",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-helol-direct-r1",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-helol-direct-r2",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-helol-direct-r3",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-helol-space-r1",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-helol-space-r2",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-helol-space-r3",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "helol"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "undo"
+        },
+        {
+          "type": "word",
+          "text": " today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-0-r1",
+      "initial": "",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-0-r2",
+      "initial": "",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-0-r3",
+      "initial": "",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-5-r1",
+      "initial": "hello",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-5-r2",
+      "initial": "hello",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-5-r3",
+      "initial": "hello",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-6-r1",
+      "initial": "hello ",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-6-r2",
+      "initial": "hello ",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-right-6-r3",
+      "initial": "hello ",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right1"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right2"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "right3"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "swipe",
+          "direction": "right"
+        },
+        {
+          "type": "checkpoint",
+          "name": "rightAfterPunct"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-spaces-r1",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space1"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space2"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space3"
+        },
+        {
+          "type": "word",
+          "text": "world "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-spaces-r2",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space1"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space2"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space3"
+        },
+        {
+          "type": "word",
+          "text": "world "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-spaces-r3",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space1"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space2"
+        },
+        {
+          "type": "key",
+          "key": "space"
+        },
+        {
+          "type": "checkpoint",
+          "name": "space3"
+        },
+        {
+          "type": "word",
+          "text": "world "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-selection-0",
+      "initial": "",
+      "actions": [
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-punct-selection-11",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "selected"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "delete"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-200-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-200-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-200-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-200-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-200-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-350-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 350
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-350-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 350
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-350-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 350
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-350-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 350
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-350-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 350
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-400-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-400-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-400-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-400-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-400-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-450-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 450
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-450-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 450
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-450-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 450
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-450-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 450
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-450-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 450
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-600-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-600-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-600-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-600-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-600-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-800-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 800
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-800-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 800
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-800-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 800
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-800-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 800
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-800-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 800
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-1200-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 1200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-1200-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 1200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-1200-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 1200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-1200-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 1200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-1200-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 1200
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-cancel-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600,
+          "cancel": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-cancel-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600,
+          "cancel": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-cancel-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600,
+          "cancel": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-hide-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600,
+          "hide": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-hide-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600,
+          "hide": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-delete-hide-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "delete",
+          "duration": 600,
+          "hide": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today"
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-200-still",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 200,
+          "moveX": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-200-right",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 200,
+          "moveX": 0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-200-left",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 200,
+          "moveX": -0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-350-still",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 350,
+          "moveX": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-350-right",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 350,
+          "moveX": 0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-350-left",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 350,
+          "moveX": -0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-450-still",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 450,
+          "moveX": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-450-right",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 450,
+          "moveX": 0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-450-left",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 450,
+          "moveX": -0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-800-still",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 800,
+          "moveX": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-800-right",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 800,
+          "moveX": 0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-800-left",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 800,
+          "moveX": -0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-1200-still",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 1200,
+          "moveX": 0
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-1200-right",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 1200,
+          "moveX": 0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-space-1200-left",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "hold",
+          "key": "space",
+          "duration": 1200,
+          "moveX": -0.12
+        },
+        {
+          "type": "checkpoint",
+          "name": "released"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-80-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-80-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-80-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-80-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-80-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-120-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-120-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-120-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-120-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-120-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-200-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-200-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-200-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-200-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-200-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-300-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-300-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-300-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-300-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-300-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-400-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-400-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-400-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-400-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-400-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-500-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-500-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-500-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-500-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-500-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-700-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-700-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-700-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-700-r4",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-700-r5",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700
+        },
+        {
+          "type": "checkpoint",
+          "name": "repeatLeft"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-80-row-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.08,
+          "rowY": 0.375,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-80-row-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.08,
+          "rowY": 0.375,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-80-space-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.08,
+          "rowY": 0.875,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-80-space-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.08,
+          "rowY": 0.875,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-99-row-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.099,
+          "rowY": 0.375,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-99-row-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.099,
+          "rowY": 0.375,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-99-space-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.099,
+          "rowY": 0.875,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-99-space-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.099,
+          "rowY": 0.875,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-101-row-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.101,
+          "rowY": 0.375,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-101-row-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.101,
+          "rowY": 0.375,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-101-space-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.101,
+          "rowY": 0.875,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-101-space-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.101,
+          "rowY": 0.875,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-160-row-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.16,
+          "rowY": 0.375,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-160-row-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.16,
+          "rowY": 0.375,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-160-space-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.16,
+          "rowY": 0.875,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-160-space-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.16,
+          "rowY": 0.875,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-300-row-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.3,
+          "rowY": 0.375,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-300-row-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.3,
+          "rowY": 0.375,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-300-space-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.3,
+          "rowY": 0.875,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-300-space-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.3,
+          "rowY": 0.875,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-550-row-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.55,
+          "rowY": 0.375,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-550-row-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.55,
+          "rowY": 0.375,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-550-space-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.55,
+          "rowY": 0.875,
+          "duration": 120
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-threshold-550-space-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "span": 0.55,
+          "rowY": 0.875,
+          "duration": 500
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-context-empty-120",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-context-empty-500",
+      "initial": "",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-context-selection-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-context-selection-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-context-corrected-120",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "keybaord "
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-context-corrected-500",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "keybaord "
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-cancel-120",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "cancel": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "cancelled"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-left-cancel-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "cancel": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "cancelled"
+        },
+        {
+          "type": "word",
+          "text": "today "
+        },
+        {
+          "type": "checkpoint",
+          "name": "nextInput"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-80-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80,
+          "steps": 5
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-80-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80,
+          "steps": 5
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-80-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 80,
+          "steps": 5
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-120-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "steps": 8
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-120-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "steps": 8
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-120-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 120,
+          "steps": 8
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-200-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200,
+          "steps": 13
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-200-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200,
+          "steps": 13
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-200-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200,
+          "steps": 13
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-300-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300,
+          "steps": 19
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-300-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300,
+          "steps": 19
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-300-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 300,
+          "steps": 19
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-400-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400,
+          "steps": 25
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-400-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400,
+          "steps": 25
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-400-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 400,
+          "steps": 25
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-500-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "steps": 32
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-500-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "steps": 32
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-500-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "steps": 32
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-700-r1",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700,
+          "steps": 44
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-700-r2",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700,
+          "steps": 44
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-left-700-r3",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700,
+          "steps": 44
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-selected-200",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "selected"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 200,
+          "steps": 13,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-selected-500",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "selected"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 500,
+          "steps": 32,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-dense-selected-700",
+      "initial": "hello world",
+      "actions": [
+        {
+          "type": "selection",
+          "start": 6,
+          "end": 11
+        },
+        {
+          "type": "checkpoint",
+          "name": "selected"
+        },
+        {
+          "type": "swipe",
+          "direction": "left",
+          "duration": 700,
+          "steps": 44,
+          "dy": 0.03
+        },
+        {
+          "type": "checkpoint",
+          "name": "left"
+        }
+      ]
+    },
+    {
+      "id": "parity-regression-punctuation-r1",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "deleted"
+        },
+        {
+          "type": "word",
+          "text": " world "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-regression-punctuation-r2",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "deleted"
+        },
+        {
+          "type": "word",
+          "text": " world "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "parity-regression-punctuation-r3",
+      "initial": "",
+      "actions": [
+        {
+          "type": "word",
+          "text": "hello"
+        },
+        {
+          "type": "checkpoint",
+          "name": "word"
+        },
+        {
+          "type": "key",
+          "key": "period"
+        },
+        {
+          "type": "checkpoint",
+          "name": "period"
+        },
+        {
+          "type": "key",
+          "key": "delete"
+        },
+        {
+          "type": "checkpoint",
+          "name": "deleted"
+        },
+        {
+          "type": "word",
+          "text": " world "
+        },
+        {
+          "type": "checkpoint",
+          "name": "continuation"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries><package android:name="com.flexyboard.editorfixture" /></queries>
+    <application>
+        <!-- Both compared IMEs use IPC to the common recording editor. -->
+        <service android:name=".ime.KeyboardService" android:process=":ime" />
+        <activity android:name=".comparison.ComparisonActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".comparison.LifecycleEditorActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".comparison.RetainedLifecycleEditorActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden" />
+    </application>
+</manifest>

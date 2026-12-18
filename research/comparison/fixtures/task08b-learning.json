@@ -1,0 +1,240 @@
+{
+  "scenarios": [
+    {
+      "id": "learning-native-en",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": true
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "word",
+          "text": "zulqentrax "
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "word",
+          "text": "zulqentrax "
+        },
+        {
+          "type": "checkpoint",
+          "name": "second"
+        },
+        {
+          "type": "word",
+          "text": "zulqentrax "
+        },
+        {
+          "type": "checkpoint",
+          "name": "third"
+        },
+        {
+          "type": "word",
+          "text": "zulqentrax "
+        },
+        {
+          "type": "checkpoint",
+          "name": "fourth"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "englishRoundTrip"
+        },
+        {
+          "type": "word",
+          "text": "zulqen"
+        },
+        {
+          "type": "checkpoint",
+          "name": "prefix"
+        }
+      ]
+    },
+    {
+      "id": "learning-native-ru",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": true
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "word",
+          "text": " "
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "word",
+          "text": " "
+        },
+        {
+          "type": "checkpoint",
+          "name": "second"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "word",
+          "text": " "
+        },
+        {
+          "type": "checkpoint",
+          "name": "third"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "word",
+          "text": " "
+        },
+        {
+          "type": "checkpoint",
+          "name": "fourth"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "russianRoundTrip"
+        }
+      ]
+    },
+    {
+      "id": "learning-disabled-en",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": false
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "word",
+          "text": "zulqentrax "
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "word",
+          "text": "zulqentrax zulqentrax zulqentrax "
+        },
+        {
+          "type": "checkpoint",
+          "name": "fourth"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "checkpoint",
+          "name": "reopened"
+        }
+      ]
+    },
+    {
+      "id": "learning-disabled-ru",
+      "only": "flexyboard",
+      "initial": "",
+      "actions": [
+        {
+          "type": "settings",
+          "wordLearning": false
+        },
+        {
+          "type": "language"
+        },
+        {
+          "type": "checkpoint",
+          "name": "before"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "word",
+          "text": " "
+        },
+        {
+          "type": "checkpoint",
+          "name": "first"
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "word",
+          "text": " "
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "word",
+          "text": " "
+        },
+        {
+          "type": "ruSynthetic"
+        },
+        {
+          "type": "word",
+          "text": " "
+        },
+        {
+          "type": "checkpoint",
+          "name": "fourth"
+        },
+        {
+          "type": "hideShow"
+        },
+        {
+          "type": "checkpoint",
+          "name": "reopened"
+        }
+      ]
+    }
+  ]
+}

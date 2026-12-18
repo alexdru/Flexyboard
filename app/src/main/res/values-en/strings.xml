@@ -1,0 +1,35 @@
+<resources>
+    <string name="open_settings">Keyboard settings</string>
+    <string name="choose_keyboard">Choose keyboard</string>
+    <string name="verify_resources">Verify offline resources</string>
+    <string name="resources_error">The offline language files are missing or failed verification.</string>
+    <string name="engine_error">The input engine is unavailable. Open Flexyboard to verify its resources.</string>
+    <string name="select_all">Select all</string>
+    <string name="copy">Copy</string>
+    <string name="paste">Paste</string>
+    <string name="cut">Cut</string>
+    <string name="cursor">Cursor</string>
+    <string name="trackpad_title">Flexyboard · cursor</string>
+    <string name="trackpad_select_all">SELECT ALL</string>
+    <string name="test_hint">Flexyboard test field</string>
+    <string name="baseline_limits">Use short gestures for editing. Accent popups and swipe typing are unavailable.</string>
+    <string name="language_gesture">Swipe on Space to switch language</string>
+    <string name="typing_gesture">Swipe on Space to delete or insert a space</string>
+    <string name="drag_hold">Swipe left and hold to keep deleting</string>
+    <string name="backspace_undo">Backspace undoes autocorrection</string>
+    <string name="backspace_undo_help">Off by default. After a corrected word, Backspace deletes the space first.</string>
+    <string name="repeated_punctuation">Keep adding punctuation</string>
+    <string name="double_space_punctuation">Double space inserts a period</string>
+    <string name="language_required">Enable at least one language.</string>
+    <string name="swipe_sensitivity">Swipe sensitivity</string>
+    <string name="swipe_sensitivity_help">Higher sensitivity allows shorter swipes.</string>
+    <string name="swipe_sensitivity_lower">Lower</string>
+    <string name="swipe_sensitivity_standard">Standard</string>
+    <string name="swipe_sensitivity_higher">Higher</string>
+    <string name="autocorrection">Autocorrection</string>
+    <string name="punctuation_settings">Automatic punctuation</string>
+    <string name="repeated_punctuation_help">After a period, further Space taps add punctuation.</string>
+    <string name="input_settings_apply">Saved settings apply the next time the keyboard opens. Try them in the test field.</string>
+    <string name="reset_input_settings">Reset</string>
+    <string name="input_settings_error">Unable to save settings.</string>
+</resources>

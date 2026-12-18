@@ -1,0 +1,5 @@
+<spell-checker xmlns:android="http://schemas.android.com/apk/res/android"
+    android:label="@string/spell_checker_service">
+    <subtype android:label="@string/language_en" android:subtypeLocale="en_US" android:languageTag="en-US" />
+    <subtype android:label="@string/language_ru" android:subtypeLocale="ru_RU" android:languageTag="ru-RU" />
+</spell-checker>

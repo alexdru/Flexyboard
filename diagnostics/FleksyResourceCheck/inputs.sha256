@@ -1,0 +1,7 @@
+52c0afe8bbbb4060cf140d318628f026f9f2cb27514a2af5b237d74863cd9997  app/src/main/jniLibs/arm64-v8a/libFleksy.so
+2a281d2caef25ea857b4fec1aefd242c3c4e2aa8b08d91516df7259d436eaab6  app/src/main/jniLibs/arm64-v8a/libFleksyLegacy.so
+53f2681f184d55ede0e1c90e8818cb6c86e5186ab0976d55a66b656eaada1699  app/src/main/assets/packs/beta-en-US.jet
+fd9b153ffc7332b58de2b77adda592e9d9cd97c71db5144a7564e72969daba9e  app/src/main/assets/packs/legacy-en-US.jet
+3a94d9a8867e4e9ca1fd52ecfcba0b6f5d1d0443b5ec6f8a94ff108299019451  app/src/main/assets/packs/legacy-ru-RU.jet
+b259a140f34f986f3c45825d31f81b2a566d311f91bc03506f0fba01fc166083  app/src/main/assets/packs/preview-ru-RU.jet
+497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7  gradle/wrapper/gradle-wrapper.jar

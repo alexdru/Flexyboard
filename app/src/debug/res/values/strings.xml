@@ -1,0 +1,4 @@
+<resources>
+    <string name="comparison_title" translatable="false">Flexyboard synthetic comparison editor</string>
+    <string name="comparison_hint" translatable="false">Synthetic fixtures only</string>
+</resources>

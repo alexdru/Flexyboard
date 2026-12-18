@@ -1,0 +1,6 @@
+<resources>
+    <color name="startup_background">#111A16</color>
+    <style name="Theme.Flexyboard" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/startup_background</item>
+    </style>
+</resources>
