@@ -1,4 +1,4 @@
-# Building and testing the prototype
+# Building and testing the Kotlin/JVM engine
 
 Use a POSIX shell, JDK 17+ and Kotlin/JVM 2.4.21 on PATH. An existing Gradle compiler cache with the exact artifacts listed in [run.sh](../prototype/run.sh) also works. From the project root run
 
@@ -7,7 +7,7 @@ sh prototype/verify.sh
 sh prototype/verify.sh bench
 ```
 
-The first command copies only standalone inputs into a temporary directory, checks for Android and vendor dependencies, compiles the code and runs the tests. The optional benchmark also reports synthetic timing and quality results. No Android SDK, network, phone or production dictionary is required.
+The first command copies only the standalone inputs into an empty temporary directory, checks for Android and vendor dependencies, and compiles and runs the editor simulator checks, the 33 numbered specification scenarios, additional contract checks and the original 09A evaluation. The optional benchmark measures the original synthetic decoder experiment. The checks use a synthetic model and no Android SDK, JNI, network or production dictionary.
 
 From the same root, `./gradlew --offline --no-daemon check` runs the prototype checks. For an offline run, cache Gradle 9.9.3 first. The wrapper may otherwise download Gradle itself.
 

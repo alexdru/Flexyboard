@@ -29,6 +29,8 @@ else
         -classpath "$std" -jvm-target 17 src/*.kt test/*.kt -d "$out/check.jar"
     runtime="$out/check.jar:$std"
 fi
+java -Xms64m -Xmx256m -cp "$runtime" flexyboard.engine.EditorContractChecksKt
+java -Xms64m -Xmx256m -cp "$runtime" flexyboard.engine.FoundationChecksKt
 java -Xms64m -Xmx256m -cp "$runtime" lab.ChecksKt
 if [ "${1:-}" = bench ]; then
     java -Xms64m -Xmx256m -cp "$runtime" lab.BenchmarkKt

@@ -97,8 +97,8 @@ Kotlin, Android SDK, InputMethodService и Canvas для клавиатуры, J
 - [x] Набор и редактирование жестами, единая панель расширений
 - [x] Каталог эмодзи, история буфера и шаблоны
 - [x] Личный словарь и локальная орфография
-- [x] Автономный прототип движка на Kotlin/JVM
-- [ ] Завершить собственный движок и подготовить открытые языковые модели EN/RU
+- [x] Автономное ядро Kotlin/JVM и симулятор редактора
+- [ ] Подготовить открытые языковые модели EN/RU
 - [ ] Улучшить пространственную коррекцию и предсказания по контексту
 - [ ] Реализовать независимое персональное обучение
 - [ ] Заменить закрытые зависимости и расширить совместимость с Android
@@ -109,13 +109,13 @@ Kotlin, Android SDK, InputMethodService и Canvas для клавиатуры, J
 
 ## Независимый движок и сборка
 
-В [прототипе](prototype/) есть по 50 тестовых слов на язык, модель касаний, подбор вариантов и проверки исправлений. Он не подключён к IME. Понадобятся JDK 17 или новее, оболочка sh и локальный компилятор Kotlin/JVM (проверенная версия 2.4.21) либо уже заполненный кеш компилятора Gradle. Из корня проекта выполните
+[Ядро Kotlin/JVM](prototype/) работает в симуляторе редактора. Оно обрабатывает раскладки EN/RU, касания, жесты, composing и выбор вариантов. Изменения текста и ручное запоминание проходят через подтверждение редактором. Для проверки понадобятся JDK 17 или новее, оболочка sh и локальный компилятор Kotlin/JVM (проверенная версия 2.4.21) либо уже заполненный кеш компилятора Gradle. Из корня проекта выполните
 
 ```sh
 sh prototype/verify.sh
 ```
 
-Добавьте аргумент `bench` для локальных измерений. Проверка собирает временную копию без Android SDK и без загрузки данных. [Спецификация будущего движка](docs/INPUT_ENGINE_SPEC.md)
+Проверка собирает временную копию без Android SDK и загрузки данных, затем выполняет 33 сценария спецификации и дополнительные проверки. Аргумент `bench` добавляет измерения исходного эксперимента на 50 тестовых словах для каждого языка. [Спецификация движка](docs/INPUT_ENGINE_SPEC.md)
 
 В [app/](app/) собрана для ознакомления часть Android-кода. Для локальной клавиатуры пока нужны закрытый движок Fleksy, его привязки и языковые пакеты. Они остаются локально и не загружаются автоматически. В чистом clone `./gradlew check` проверяет JVM-прототип. Полная Android-сборка станет возможна после миграции.
 
@@ -234,8 +234,8 @@ Completed Android features refer to the private MVP. The prototype is tested sep
 - [x] Gesture-based typing and editing with a unified extension bar
 - [x] Emoji catalog, clipboard history and snippets
 - [x] Personal dictionary and local spell checker
-- [x] Standalone Kotlin/JVM engine prototype
-- [ ] Complete the independent engine and prepare open English and Russian language models
+- [x] Standalone Kotlin/JVM engine foundation and editor simulator
+- [ ] Prepare open English and Russian language models
 - [ ] Improve spatial autocorrection and contextual word prediction
 - [ ] Implement fully independent personal learning
 - [ ] Remove proprietary runtime dependencies and extend Android compatibility
@@ -246,13 +246,13 @@ Completed Android features refer to the private MVP. The prototype is tested sep
 
 ## Independent engine and build
 
-The [prototype](prototype/) includes 50 test words per language, a touch model, candidate selection and correction checks. It runs separately from the IME. You'll need JDK 17 or newer, a POSIX shell and a local Kotlin/JVM compiler (tested with 2.4.21) or a populated Gradle compiler cache. From the project root, run
+The [Kotlin/JVM engine foundation](prototype/) runs in an editor simulator and handles EN/RU layouts, touch, gestures, composing and candidate selection. Text changes and explicit word additions require editor acknowledgement. You'll need JDK 17 or newer, a POSIX shell and a local Kotlin/JVM compiler (tested with 2.4.21) or a populated Gradle compiler cache. From the project root, run
 
 ```sh
 sh prototype/verify.sh
 ```
 
-Add `bench` to run local benchmarks. The script builds a temporary copy without an Android SDK or data downloads. [Input engine specification in Russian](docs/INPUT_ENGINE_SPEC.md)
+The script builds a temporary copy without the Android SDK or data downloads, then runs the 33 specification scenarios and additional checks. Add `bench` to measure the original experiment with 50 test words per language. [Input engine specification in Russian](docs/INPUT_ENGINE_SPEC.md)
 
 The [app/](app/) directory contains selected Android sources for review. The local keyboard still requires the proprietary Fleksy engine, bindings and language packs. The public snapshot excludes these components and never fetches them automatically. A complete Android build will follow the migration.
 
