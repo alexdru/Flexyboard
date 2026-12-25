@@ -10,10 +10,11 @@ private val punctuation = setOf(".", ",", "!", "?", ":", ";", "…")
 /** Serialized, host-driven engine. The host owns the editor and applies plans before sending ACKs. */
 class InputEngine(
     private val model: LanguageModel,
-    private val dictionary: PersonalDictionary = MemoryDictionary(),
+    private val dictionary: PersonalDictionary = PersonalLearningDictionary(),
     private val spatial: SpatialModel = DirectionalSpatialModel(),
     private val layouts: Map<InputLanguage, KeyboardLayout> =
         InputLanguage.entries.associateWith(StandardLayouts::forLanguage),
+    private val adaptation: PersonalSpatialModel? = null,
 ) {
     private data class Word(
         val start: Int,
@@ -23,9 +24,11 @@ class InputEngine(
         val index: Int = 0,
         val suffix: String = "",
         val undo: Boolean = false,
+        val automaticIndex: Int? = null,
         val remember: Boolean = false,
         val reviewed: Boolean = false,
         val accepted: Boolean = false,
+        val touchGeneration: Long? = null,
     ) {
         val text get() = variants[index]
         val range get() = TextRange(start, start + text.length)
@@ -39,6 +42,7 @@ class InputEngine(
         val spaceRun: Int = 0,
         val next: Boolean = false,
         val shift: ShiftState = ShiftState.OFF,
+        val lastConfirmed: String? = null,
     )
 
     private data class Expected(
@@ -54,9 +58,13 @@ class InputEngine(
         val expected: Expected?,
         val remember: String?,
         val learning: LearningSignal?,
+        val confirmation: Confirmation?,
         val language: InputLanguage?,
         val clearContext: Boolean,
     )
+
+    private data class Confirmation(val word: Word, val unknown: Boolean, val previous: String?,
+                                    val lexical: Boolean, val spatial: Boolean)
 
     private var state = State()
     private var snapshot: EditorSnapshot? = null
@@ -188,9 +196,21 @@ class InputEngine(
         if (work.clearContext || work.plan.mode == EditMode.SAFE_FALLBACK)
             contextFloor = after.selection?.focus ?: Int.MAX_VALUE
         val write = work.remember?.let { dictionary.remember(language, it) }
+        val confirmation = work.confirmation?.takeIf {
+            after.window?.read(it.word.whole) == it.word.text + it.word.suffix
+        }
+        val learningWrite = confirmation?.takeIf { it.lexical }?.let {
+            (dictionary as? PersonalLearningDictionary)?.confirm(language, it.word.text, it.unknown, it.previous)
+        }
+        confirmation?.takeIf { it.spatial }?.word?.let { adaptation?.confirm(geometry, it.text, it.observations) }
+        if (confirmation != null && (learningWrite == LearningWrite.COUNTED || learningWrite == LearningWrite.LEARNED) &&
+            (!confirmation.unknown || (learningWrite == LearningWrite.LEARNED ||
+                dictionary.contains(language, confirmation.word.text)))) {
+            state = state.copy(lastConfirmed = confirmation.word.text)
+        }
         work.language?.let(::applyLanguage)
         publish()
-        return AckResult(true, write, work.learning)
+        return AckResult(true, write, work.learning.takeIf { confirmation != null }, learningWrite)
     }
 
     private fun matches(expected: Expected?, after: EditorSnapshot): Boolean {
@@ -214,13 +234,14 @@ class InputEngine(
         expected: Expected?,
         remember: String? = null,
         learning: LearningSignal? = null,
+        confirmation: Confirmation? = null,
         language: InputLanguage? = null,
         clearContext: Boolean = false,
     ): EngineResult {
         val plan = EditPlan(++sequence, checkNotNull(version), editor.selection, editor.composing,
             Collections.unmodifiableList(operations.toList()),
             if (expected == null) EditMode.SAFE_FALLBACK else EditMode.VERIFIED)
-        pending = Pending(plan, next, expected, remember, learning, language, clearContext)
+        pending = Pending(plan, next, expected, remember, learning, confirmation, language, clearContext)
         // No candidate can be acted on while the host applies a plan.
         frame = null
         return EngineResult(edit = plan)
@@ -232,6 +253,8 @@ class InputEngine(
         next: State = State(shift = state.shift),
         composing: TextRange? = null,
         learning: LearningSignal? = null,
+        confirmation: Confirmation? = null,
+        clearContext: Boolean = false,
     ): EngineResult {
         val window = editor.window ?: return EngineResult()
         val before = window.read(range) ?: return EngineResult()
@@ -248,7 +271,7 @@ class InputEngine(
         return issue(
             listOf(EditorOperation.Replace(range, before, text), EditorOperation.SetComposing(composing)),
             next, Expected(selection, composing, TextRange(range.start, end) to text, updatedWindow),
-            learning = learning,
+            learning = learning, confirmation = confirmation, clearContext = clearContext,
         )
     }
 
@@ -280,6 +303,21 @@ class InputEngine(
     private fun composing(word: Word) = word.range.takeIf { policy.compose && !word.accepted }
 
     private fun canDecode() = policy.correct || policy.manual || policy.show
+
+    private fun personalLexicon() = (dictionary as? PersonalLexicon)
+        ?.takeIf { policy.personal && (settings.manualRemember || settings.learningSignals) }
+
+    private fun spatialLearning() = policy.personal && settings.spatialAdaptation && adaptation != null
+
+    private fun hasWordStart(word: Word): Boolean {
+        val window = editor.window ?: return false
+        val local = word.start - window.start
+        if (local == 0) return !window.truncatedLeft
+        if (local !in 1..window.text.length) return false
+        val before = window.text.codePointBefore(local)
+        return !Character.isLetterOrDigit(before) && Character.getType(before) !in 6..8 &&
+            before != 39 && before != 0x2019
+    }
 
     private fun context(before: Int): List<String> {
         if (policy.noPersonalizedLearning) return emptyList()
@@ -316,8 +354,7 @@ class InputEngine(
             if (word != null && !word.accepted) {
                 add(Candidate(CandidateKind.RAW, word.raw))
                 if (word.suffix.isEmpty()) {
-                    val personal = dictionary.takeIf { policy.personal && model is PersonalCandidateModel }
-                        as? PersonalLexicon
+                    val personal = personalLexicon().takeIf { model is PersonalCandidateModel }
                     val prefix = personal?.complete(language, word.raw, CANDIDATE_LIMIT).orEmpty() +
                         model.lexicon.complete(language, word.raw, CANDIDATE_LIMIT)
                     addAll(choices(prefix)
@@ -330,8 +367,13 @@ class InputEngine(
                 addAll(word.variants.map { Candidate(CandidateKind.CORRECTION, it) })
             }
             val previous = nextContext()
-            if (previous.isNotEmpty()) addAll(choices(model.next(language, previous, CANDIDATE_LIMIT))
-                .map { Candidate(CandidateKind.NEXT, it) })
+            if (previous.isNotEmpty()) {
+                val personal = personalLexicon()
+                val predictions = if (model is PersonalCandidateModel && personal != null)
+                    model.next(language, previous, CANDIDATE_LIMIT, personal)
+                else model.next(language, previous, CANDIDATE_LIMIT)
+                addAll(choices(predictions).map { Candidate(CandidateKind.NEXT, it) })
+            }
         }
         frame = CandidateFrame(++sequence, version, Collections.unmodifiableList(entries.toList()))
     }
@@ -361,6 +403,7 @@ class InputEngine(
         if (revoked) state = revokeRemember(state)
         val result = when (action) {
             is EngineAction.Type -> type(action.text)
+            is EngineAction.InsertExternal -> literal(action.text, clearContext = true)
             EngineAction.Space -> space()
             EngineAction.Backspace -> delete(word = false)
             EngineAction.DeleteWord -> delete(word = true)
@@ -378,19 +421,20 @@ class InputEngine(
         return result
     }
 
-    private fun literal(text: String, next: State = State(shift = state.shift)): EngineResult {
+    private fun literal(text: String, next: State = State(shift = state.shift),
+                        clearContext: Boolean = false): EngineResult {
         if (!policy.capabilities.literal || text.isEmpty()) return EngineResult()
         val range = selectionRange()
         if (range == null || range.start > Int.MAX_VALUE - text.length)
             return fallback(EditorOperation.InsertLiteral(text), next)
-        return replace(range, text, next)
+        return replace(range, text, next, clearContext = clearContext)
     }
 
     private fun type(text: String, observation: SpatialObservation? = null): EngineResult {
         if (!policy.capabilities.literal || text.isEmpty()) return EngineResult()
         val nextShift = if (state.shift == ShiftState.ONCE) ShiftState.OFF else state.shift
-        val next = State(shift = nextShift)
-        if (!isWord(text) || !(canDecode() || policy.compose)) return literal(text, next)
+        val next = State(shift = nextShift, lastConfirmed = state.lastConfirmed)
+        if (!isWord(text) || !(canDecode() || policy.compose)) return literal(text, State(shift = nextShift))
         val range = selectionRange() ?: return literal(text, next)
         if (range.start > Int.MAX_VALUE - text.length) return literal(text, next)
         val old = state.word
@@ -399,12 +443,24 @@ class InputEngine(
         if (state.overflow || raw.length > WORD_LIMIT) return replace(range, text, next.copy(overflow = true))
         val word = Word(continuing?.start ?: range.start, raw,
             continuing?.observations.orEmpty() +
-                listOfNotNull(observation?.let { WordTouch(continuing?.raw?.length ?: 0, it) }))
-        val signal = old?.takeIf { it.reviewed && it.index == 0 && it.suffix.isNotEmpty() &&
-            !it.accepted && settings.learningSignals && policy.personal &&
-            !model.lexicon.contains(language, it.raw) && !dictionary.contains(language, it.raw) }
-            ?.let { LearningSignal(language, normalized(it.raw)) }
-        return replace(range, text, next.copy(word = word), composing(word), signal)
+                listOfNotNull(observation?.let { WordTouch(continuing?.raw?.length ?: 0, it) }),
+            touchGeneration = continuing?.touchGeneration ?: geometryGeneration)
+        val confirmation = old?.takeIf {
+            policy.personal && (settings.learningSignals || spatialLearning()) &&
+                range.length == 0 && range.start == it.whole.end &&
+                it.suffix == " " && personalWord(it.text) && hasWordStart(it) &&
+                (it.accepted || it.index == 0)
+        }?.let {
+            val unknown = !model.lexicon.contains(language, it.text)
+            val lexical = settings.learningSignals && (!unknown || dictionary.contains(language, it.text) ||
+                it.reviewed || it.accepted && it.text == it.raw)
+            val spatial = spatialLearning() && !unknown && it.text == it.raw && it.touchGeneration == geometryGeneration
+            if (lexical || spatial) Confirmation(it, unknown, state.lastConfirmed, lexical, spatial) else null
+        }
+        val signal = confirmation?.takeIf { it.lexical && it.unknown && it.word.reviewed && !dictionary.contains(language, it.word.raw) }
+            ?.let { LearningSignal(language, normalized(it.word.raw)) }
+        return replace(range, text, next.copy(word = word, lastConfirmed = state.lastConfirmed.takeIf { continuing != null }),
+            composing(word), signal, confirmation)
     }
 
     private fun space(): EngineResult {
@@ -428,26 +484,28 @@ class InputEngine(
         }
         if (state.autoSpace && settings.repeatedPunctuation == RepeatedPunctuation.KEEP_SINGLE_SPACE)
             return EngineResult()
-        if (word == null || word.suffix.isNotEmpty() || word.accepted) {
+        if (word == null || word.suffix.isNotEmpty()) {
             return replace(range, " ", State(spaceRun = 1, next = true, shift = state.shift))
         }
-        val boundary = boundary(word).copy(suffix = " ")
+        val boundary = (if (word.accepted) word else boundary(word)).copy(suffix = " ")
         return replace(word.range, boundary.text + boundary.suffix,
-            State(word = boundary, spaceRun = 1, next = true, shift = state.shift), composing(boundary))
+            state.copy(word = boundary, spaceRun = 1, next = true), composing(boundary))
     }
 
     private fun boundary(word: Word): Word {
         if (!canDecode()) return word
-        val known = model.lexicon.contains(language, word.raw) ||
-            (policy.personal && dictionary.contains(language, word.raw))
+        val personalEnabled = policy.personal && (settings.manualRemember || settings.learningSignals)
+        val known = model.lexicon.contains(language, word.raw) || (personalEnabled && dictionary.contains(language, word.raw))
         val query = WordQuery(language, word.raw, word.observations, context(word.start))
-        val ranked = if (policy.personal && model is PersonalCandidateModel && dictionary is PersonalLexicon)
-            model.boundary(query, dictionary) else model.boundary(query)
+        val personal = personalLexicon()
+        val ranked = if (model is PersonalCandidateModel && personal != null)
+            model.boundary(query, personal) else model.boundary(query)
         val automatic = ranked.automatic?.takeIf { choices(listOf(it)).isNotEmpty() && it != word.raw }
         val variants = (listOf(word.raw) + listOfNotNull(automatic) + choices(ranked.alternatives))
             .distinct().take(CANDIDATE_LIMIT)
         val correct = !known && automatic != null && settings.automaticCorrection && policy.correct
-        return word.copy(variants = variants, index = if (correct) variants.indexOf(automatic) else 0,
+        val automaticIndex = if (correct) variants.indexOf(automatic) else null
+        return word.copy(variants = variants, index = automaticIndex ?: 0, automaticIndex = automaticIndex,
             undo = correct && settings.undoCorrection)
     }
 
@@ -518,15 +576,16 @@ class InputEngine(
         if (step < 0 && word.index == 0 && word.remember) return remember(false)
         val index = (word.index + step).coerceIn(word.variants.indices)
         if (index == word.index) return EngineResult()
-        val permit = step < 0 && index == 0 && !word.accepted && mayRemember(word.raw)
+        val restored = step < 0 && index == 0 && word.index == word.automaticIndex && !word.accepted
+        val permit = restored && mayRemember(word.raw)
         val selected = word.copy(index = index, undo = false, remember = permit,
-            reviewed = index == 0, accepted = false)
+            reviewed = restored, accepted = false)
         return replace(word.whole, selected.text + word.suffix,
             state.copy(word = selected, next = true), composing(selected))
     }
 
     private fun mayRemember(raw: String) = policy.personal && settings.manualRemember && isWord(raw) &&
-        !model.lexicon.contains(language, raw) && !dictionary.contains(language, raw)
+        personalKey(raw) != null && !model.lexicon.contains(language, raw) && !dictionary.contains(language, raw)
 
     private fun remember(explicit: Boolean): EngineResult {
         val word = state.word ?: return EngineResult()
@@ -547,7 +606,7 @@ class InputEngine(
         if (word == null) return EngineResult()
         val variants = if (candidate.text in word.variants) word.variants else word.variants + candidate.text
         val chosen = word.copy(variants = variants, index = variants.indexOf(candidate.text),
-            undo = false, remember = false, reviewed = false, accepted = true)
+            undo = false, automaticIndex = null, remember = false, reviewed = false, accepted = true)
         return replace(word.whole, chosen.text + word.suffix, state.copy(word = chosen))
     }
 
@@ -752,7 +811,7 @@ class InputEngine(
                     lastShiftTime = null
                     state = revokeRemember(state)
                     val observation = sample?.takeIf { canDecode() && isWord(text) }
-                        ?.let { spatial.observe(geometry, it, state.shift) }
+                        ?.let { (if (spatialLearning()) checkNotNull(adaptation) else spatial).observe(geometry, it, state.shift) }
                     type(text, observation)
                 }
             }

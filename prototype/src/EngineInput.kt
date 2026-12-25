@@ -52,6 +52,7 @@ data class EngineSettings(
     val minSwipeDistance: Double = 20.0,
     val minSwipeSpeed: Double = .15,
     val trackpadStep: Double = 16.0,
+    val spatialAdaptation: Boolean = false,
 ) {
     init {
         require(holdMs > 0 && doubleShiftMs > 0)
@@ -65,7 +66,10 @@ data class CandidateFrame(val id: Long, val version: InputVersion, val entries: 
 class CandidatePress internal constructor(val frame: CandidateFrame, val index: Int)
 
 sealed interface EngineAction {
+    /** Keyboard, hardware key or accessibility activation. */
     data class Type(val text: String) : EngineAction
+    /** Clipboard, snippets and other external payloads bypass the word pipeline. */
+    data class InsertExternal(val text: String) : EngineAction
     data object Space : EngineAction
     data object Backspace : EngineAction
     data object DeleteWord : EngineAction
@@ -98,4 +102,5 @@ data class AckResult(
     val accepted: Boolean,
     val dictionaryWrite: DictionaryWrite? = null,
     val learningSignal: LearningSignal? = null,
+    val learningWrite: LearningWrite? = null,
 )

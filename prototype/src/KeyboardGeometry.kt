@@ -125,6 +125,7 @@ data class KeyboardSize(val width: Int, val height: Int, val left: Int = 0, val 
 }
 
 class KeyboardGeometry(layout: KeyboardLayout, val page: KeyboardPage, val size: KeyboardSize) {
+    val language = layout.language
     val bounds = KeyBounds(size.left, 0, size.width - size.right, size.height)
     val keys: List<KeyGeometry> = buildList {
         val rows = layout.pages.getValue(page)

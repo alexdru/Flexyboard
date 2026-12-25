@@ -2,6 +2,7 @@ package flexyboard.engine
 
 import java.io.File
 import java.lang.ref.Reference
+import java.nio.file.Files
 import java.nio.file.Path
 import java.security.MessageDigest
 import kotlin.math.abs
@@ -19,6 +20,12 @@ private val policies = linkedMapOf(
     "assisted" to CorrectionPolicy(.64, .11, .93, .26, .000065),
 )
 private val labels = mapOf(InputLanguage.EN to "en", InputLanguage.RU to "ru")
+private val profiles09D = linkedMapOf(
+    "geometry" to CorrectionProfile.GEOMETRY,
+    "structural" to CorrectionProfile.STRUCTURAL,
+    "rare-forms" to CorrectionProfile.RARE_FORMS,
+    "focused" to CorrectionProfile.FOCUSED,
+)
 private const val CALIBRATION_SHA = "18770259040f33e79e5dfb75adb408b42bf6077051a0f3080deb04008868839f"
 private const val EVALUATION_SHA = "87a06e2d5ebe6e360318d88877c7be58ee908ebffb75f1ca13dfdd1ee3e2664f"
 
@@ -186,6 +193,28 @@ private fun calibrate(root: File) {
     val fingerprints = InputLanguage.entries.map { sha(root.resolve("${labels.getValue(it)}-tatoeba.flm")) }
     root.resolve("calibrated-policy.txt").writeText((listOf(selected, CALIBRATION_SHA) + fingerprints).joinToString("\n") + "\n")
     println("calibration selected=$selected")
+}
+
+private fun calibrate09D(root: File) {
+    val training = probes(File("data/model-calibration.tsv"), CALIBRATION_SHA)
+    val choices = InputLanguage.entries.map { language ->
+        val pack = root.pack(language, "tatoeba")
+        val trials = training.filter { it.language == language }.flatMapIndexed { index, probe -> samples(probe, index) }
+        val candidates = linkedMapOf<String, CorrectionProfile?>("09c" to null) + profiles09D
+        val scores = candidates.mapValues { (label, profile) ->
+            val model = IndexedLanguageModel(listOf(pack), nanoTime = { 0L },
+                profiles = if (profile == null) emptyMap() else mapOf(language to profile))
+            val score = Scores()
+            for (trial in trials) score.add(trial, model.rank(trial.query))
+            println("09D calibration $language $label ${score.render()}")
+            score
+        }
+        scores.filter { it.value.falseAuto <= scores.getValue("09c").falseAuto + 1 }
+            .maxBy { (_, score) -> score.corrected - 7 * score.falseAuto }.key
+    }
+    val fingerprints = InputLanguage.entries.map { sha(root.resolve("${labels.getValue(it)}-tatoeba.flm")) }
+    root.resolve("calibrated-09d.txt").writeText((listOf(CALIBRATION_SHA) + fingerprints + choices).joinToString("\n") + "\n")
+    println("09D selected EN=${choices[0]} RU=${choices[1]}")
 }
 
 private fun replayRaw(model: IndexedLanguageModel, trial: Trial, result: CorrectionResult): Boolean {
@@ -388,11 +417,198 @@ private fun evaluate(root: File) {
     }
 }
 
+private fun trainPersonal(model: IndexedLanguageModel, language: InputLanguage,
+                          history: String, words: List<String>, dictionary: PersonalLearningDictionary) {
+    for (word in words) repeat(PersonalLearningDictionary.AUTO_THRESHOLD + 2) {
+        val editor = EditorSimulator()
+        val engine = InputEngine(model, dictionary)
+        engine.start(editor.snapshot(), language, settings = EngineSettings(learningSignals = true, automaticCorrection = false))
+        fun act(action: EngineAction) {
+            val plan = checkNotNull(engine.dispatch(checkNotNull(engine.version), action).edit)
+            check(engine.acknowledge(editor.apply(plan)).accepted)
+        }
+        act(EngineAction.Type(history))
+        act(EngineAction.Space)
+        act(EngineAction.Type(word))
+        val frame = checkNotNull(engine.frame)
+        val raw = frame.entries.indexOf(Candidate(CandidateKind.RAW, word))
+        val press = checkNotNull(engine.candidateDown(frame.version, frame.id, raw))
+        act(EngineAction.Choose(press))
+        act(EngineAction.Space)
+        act(EngineAction.Type(history.take(1)))
+        engine.end()
+    }
+}
+
+private fun evaluatePersonal(language: InputLanguage, model: IndexedLanguageModel,
+                             previous: List<String>, words: List<String>, dictionary: PersonalLexicon?) {
+    val ranks = words.map { word ->
+        val query = WordQuery(language, word, emptyList(), previous)
+        val ranked = if (dictionary == null) model.boundary(query) else model.boundary(query, dictionary)
+        ranked.alternatives.indexOf(word)
+    }
+    val prefixHits = words.count { word ->
+        val prefix = word.dropLast(1)
+        val completions = dictionary?.complete(language, prefix, 5).orEmpty() + model.complete(language, prefix, 5)
+        word in completions.distinct().take(5)
+    }
+    val next = if (dictionary == null) model.next(language, previous, 5)
+        else model.next(language, previous, 5, dictionary)
+    println("09D $language personal=${dictionary != null} OOVExact " +
+        PredictionScore(ranks.count { it == 0 }, ranks.count { it in 0..2 }, ranks.count { it in 0..4 }, words.size) +
+        " prefix5=$prefixHits/${words.size} next5=${words.count { it in next }}/${words.size} next1=${next.firstOrNull() in words}")
+}
+
+private fun spatialTrials(language: InputLanguage, tests: List<Probe>, model: IndexedLanguageModel) {
+    val geometry = KeyboardGeometry(StandardLayouts.forLanguage(language), KeyboardPage.LETTERS, KeyboardSize(472, 192, 10, 10))
+    val letters = geometry.keys.filter { it.spec.action == KeyAction.TYPE && it.spec.label.length == 1 }
+        .associateBy { it.spec.label.single() }
+    val adaptive = PersonalSpatialModel()
+    val baseline = TrajectorySpatialModel()
+    fun biased(rect: KeyBounds, x: Double, y: Double, duration: Long): TouchSample {
+        val point = Point(rect.center.x + x * rect.width, rect.center.y + y * rect.height)
+        return TouchSample(point, point, duration)
+    }
+    // Enrollment uses a fixed synthetic profile and individual labelled keys. Evaluation uses
+    // held-out words, a separate perturbation and a duration bucket that was never trained.
+    for ((char, key) in letters) {
+        val sample = biased(key.bounds, .31, -.12, 38)
+        val observation = checkNotNull(baseline.observe(geometry, sample, ShiftState.OFF))
+        repeat(40) { adaptive.confirm(geometry, char.toString(), listOf(WordTouch(0, observation))) }
+    }
+    for ((label, spatial) in listOf("fixed" to baseline, "adapted" to adaptive)) {
+        val scores = linkedMapOf<String, Scores>()
+        var recoveredTouch = 0
+        var touchCount = 0
+        for ((index, probe) in tests.filter { it.kind != "next" && it.kind != "edit" }.withIndex()) {
+            val text = probe.target
+            if (text.isEmpty() || !text.all(letters::containsKey)) continue
+            val sameRow = text.indices.filter { offset ->
+                val bounds = letters.getValue(text[offset]).bounds
+                letters.values.any { it.bounds.top == bounds.top && it.bounds.left == bounds.right }
+            }
+            val pivot = if (sameRow.isEmpty()) -1 else sameRow[index % sameRow.size]
+            for (slice in listOf("biased", "untouched", "slow")) {
+                val observations = text.mapIndexed { offset, char ->
+                    val bounds = letters.getValue(char).bounds
+                    val crossed = slice != "untouched" && offset == pivot && probe.kind != "keep"
+                    val x = if (crossed) .55 else if (slice == "untouched") 0.0 else .30
+                    val time = if (slice == "slow") 108L else 38L
+                    checkNotNull(spatial.observe(geometry, biased(bounds, x, 0.0, time), ShiftState.OFF)).also {
+                        if (crossed && slice == "biased") {
+                            touchCount++
+                            if (it.weights.maxBy { entry -> entry.value }.key == char.toString()) recoveredTouch++
+                        }
+                    }
+                }
+                val query = WordQuery(language, observations.joinToString("") { it.raw },
+                    observations.mapIndexed(::WordTouch), probe.previous)
+                scores.getOrPut(slice, ::Scores).add(Trial(slice, query, query, text), model.rank(query))
+            }
+        }
+        println("09D $language spatial=$label recovered_touch=$recoveredTouch/$touchCount")
+        for ((slice, score) in scores) println("09D $language spatial=$label $slice ${score.render()}")
+    }
+}
+
+private fun personalPerformance(language: InputLanguage, pack: LanguagePack, profile: CorrectionProfile?,
+                                queries: List<WordQuery>) {
+    val models = listOf("09c" to IndexedLanguageModel(listOf(pack)),
+        "09d" to IndexedLanguageModel(listOf(pack), profiles = profile?.let { mapOf(language to it) }.orEmpty()))
+    val root = Files.createTempDirectory("personal-benchmark")
+    try {
+        val path = root.resolve("dictionary")
+        val dictionary = PersonalLearningDictionary(JvmPersonalStore(path))
+        val alphabet = if (language == InputLanguage.EN) "abcdefghijklmnopqrstuvwxyz" else "абвгдежзийклмнопрстуфхцчшщэюя"
+        val prefix = if (language == InputLanguage.EN) "zivum" else "жнивум"
+        val write = timing(512) { i ->
+            val spelling = prefix + alphabet[i / alphabet.length] + alphabet[i % alphabet.length]
+            check(dictionary.remember(language, spelling) == DictionaryWrite.ADDED)
+        }
+        val restored = PersonalLearningDictionary(JvmPersonalStore(path))
+        val before = heap()
+        val copies = List(24) { PersonalLearningDictionary(JvmPersonalStore(path)) }
+        val retained = ((heap() - before) / copies.size).coerceAtLeast(0)
+        Reference.reachabilityFence(copies)
+        val completion = timing(1000) { restored.complete(language, prefix + alphabet[it % alphabet.length], 5) }
+        println("09D $language personal_records=512 bytes=${Files.size(path)} retained_heap_estimate=$retained " +
+            "fsync_write_us=$write personal_prefix_us=$completion")
+        for ((label, model) in models + ("09d-personal" to models.last().second)) {
+            fun boundary(i: Int) {
+                val query = queries[i % queries.size]
+                if (label == "09d-personal") model.boundary(query, restored) else model.boundary(query)
+            }
+            repeat(200, ::boundary)
+            val fuzzy = timing(500, ::boundary)
+            println("09D $language performance=$label boundary_us=$fuzzy")
+        }
+        Reference.reachabilityFence(dictionary)
+        Reference.reachabilityFence(restored)
+    } finally {
+        root.toFile().deleteRecursively()
+    }
+}
+
+private fun evaluate09D(root: File) {
+    val calibration = root.resolve("calibrated-09d.txt").readLines()
+    val fingerprints = InputLanguage.entries.map { sha(root.resolve("${labels.getValue(it)}-tatoeba.flm")) }
+    check(calibration.take(3) == listOf(CALIBRATION_SHA) + fingerprints && calibration.size == 5)
+    val evaluation = probes(File("data/model-evaluation.tsv"), EVALUATION_SHA)
+    val training = probes(File("data/model-calibration.tsv"), CALIBRATION_SHA)
+    for (language in InputLanguage.entries) {
+        val test = evaluation.filter { it.language == language }
+        val trainedWords = training.filter { it.language == language }.map { languageKey(it.target) }.toSet()
+        check(test.none { languageKey(it.target) in trainedWords })
+        val trials = test.flatMapIndexed { index, probe -> samples(probe, index) }
+        val pack = root.pack(language, "tatoeba")
+        val profileName = calibration[3 + language.ordinal]
+        val profile = profileName.takeUnless { it == "09c" }?.let(profiles09D::getValue)
+        val baseline = IndexedLanguageModel(listOf(pack), nanoTime = { 0L })
+        val updated = IndexedLanguageModel(listOf(pack), nanoTime = { 0L },
+            profiles = profile?.let { mapOf(language to it) }.orEmpty())
+        val (history, custom) = if (language == InputLanguage.EN)
+            "hello" to listOf("zivanox", "vexuma", "navorix", "frevuna")
+        else "привет" to listOf("зиванокс", "вексума", "наворикс", "фревуна")
+        check(custom.none { it in trainedWords || updated.contains(language, it) })
+        val learned = PersonalLearningDictionary()
+        trainPersonal(updated, language, history, custom, learned)
+        for ((label, model) in listOf("09c" to baseline, profileName to updated, "personal" to updated)) {
+            val scores = Scores()
+            val slices = linkedMapOf<String, Scores>()
+            var recovery = 0
+            var oov = 0
+            var keptOov = 0
+            for (trial in trials) {
+                val rank = model.rank(trial.query)
+                val result = if (label != "personal") rank else model.boundary(trial.query, learned).let {
+                    rank.copy(ranked = it.alternatives.map { word -> RankedCorrection(word, 0.0, 0.0) },
+                        automatic = it.automatic)
+                }
+                scores.add(trial, result)
+                slices.getOrPut(trial.slice, ::Scores).add(trial, result)
+                if (result.automatic != null && replayRaw(model, trial, result)) recovery++
+                if (trial.slice == "keep" && !model.contains(language, trial.target)) {
+                    oov++
+                    if (result.automatic == null) keptOov++
+                }
+            }
+            println("09D $language model=$label ${scores.render()} recovery=$recovery/${scores.auto} OOV=$keptOov/$oov")
+            for ((slice, score) in slices) println("09D $language model=$label $slice ${score.render()}")
+        }
+        evaluatePersonal(language, updated, listOf(history), custom, null)
+        evaluatePersonal(language, updated, listOf(history), custom, learned)
+        spatialTrials(language, test, updated)
+        personalPerformance(language, pack, profile, trials.map(Trial::query))
+    }
+}
+
 fun main(args: Array<String>) {
-    require(args.size == 2) { "Use calibrate|evaluate and the absolute pack directory" }
+    require(args.size == 2) { "Use calibrate|evaluate|calibrate-09d|evaluate-09d and the absolute pack directory" }
     val root = Path.of(args[1]).toAbsolutePath().toFile()
     when (args[0]) {
         "calibrate" -> calibrate(root)
+        "calibrate-09d" -> calibrate09D(root)
+        "evaluate-09d" -> evaluate09D(root)
         "evaluate" -> evaluate(root)
         else -> error("Unknown experiment command")
     }

@@ -29,13 +29,16 @@ else
         -classpath "$std" -jvm-target 17 src/*.kt test/*.kt -d "$out/check.jar"
     runtime="$out/check.jar:$std"
 fi
-if [ "${1:-}" = calibrate ] || [ "${1:-}" = evaluate ]; then
+case "${1:-}" in
+calibrate|evaluate|calibrate-09d|evaluate-09d)
     java -Xms64m -Xmx768m -cp "$runtime" flexyboard.engine.ModelExperimentKt "$@"
     exit
-fi
+    ;;
+esac
 java -Xms64m -Xmx256m -cp "$runtime" flexyboard.engine.EditorContractChecksKt
 java -Xms64m -Xmx256m -cp "$runtime" flexyboard.engine.FoundationChecksKt
 java -Xms64m -Xmx256m -cp "$runtime" flexyboard.engine.LanguageModelChecksKt
+java -Xms64m -Xmx256m -cp "$runtime" flexyboard.engine.PersonalLearningChecksKt
 java -Xms64m -Xmx256m -cp "$runtime" lab.ChecksKt
 if [ "${1:-}" = bench ]; then
     java -Xms64m -Xmx256m -cp "$runtime" lab.BenchmarkKt

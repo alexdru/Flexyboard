@@ -29,9 +29,12 @@ interface LanguageModel {
 /** An optional view supplied only in editor policies that allow personalization. */
 interface PersonalCandidateModel : LanguageModel {
     fun boundary(query: WordQuery, personal: PersonalLexicon): WordCandidates
+
+    fun next(language: InputLanguage, previous: List<String>, limit: Int, personal: PersonalLexicon): List<String> =
+        (personal.predict(language, previous, limit) + next(language, previous, limit)).distinct().take(limit.coerceAtLeast(0))
 }
 
-enum class PersonalEntrySource { MANUAL }
+enum class PersonalEntrySource { MANUAL, AUTOMATIC }
 
 data class PersonalEntry(
     val language: InputLanguage,
@@ -40,7 +43,7 @@ data class PersonalEntry(
     val source: PersonalEntrySource = PersonalEntrySource.MANUAL,
     val confirmations: Int = 1,
 ) {
-    init { require(confirmations > 0) }
+    init { require(confirmations >= 0) }
 }
 enum class DictionaryWrite { ADDED, ALREADY_PRESENT, REFUSED }
 
@@ -52,6 +55,8 @@ interface PersonalDictionary {
 
 interface PersonalLexicon : PersonalDictionary {
     fun complete(language: InputLanguage, prefix: String, limit: Int): List<String>
+    fun frequency(language: InputLanguage, spelling: String): Int = 0
+    fun predict(language: InputLanguage, previous: List<String>, limit: Int): List<String> = emptyList()
 }
 
 internal fun isWord(text: String): Boolean = text.isNotEmpty() &&

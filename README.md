@@ -91,7 +91,7 @@ Kotlin, Android SDK, InputMethodService и Canvas для клавиатуры, J
 
 ## Планы
 
-Галочки относятся к локальному MVP. Прототип проверяется отдельно.
+Android-возможности относятся к локальному MVP. Независимое JVM-ядро проверяется в симуляторе.
 
 - [x] Android-приложение с настройками Material 3 Expressive и оформлением клавиатуры
 - [x] Набор и редактирование жестами, единая панель расширений
@@ -99,8 +99,8 @@ Kotlin, Android SDK, InputMethodService и Canvas для клавиатуры, J
 - [x] Личный словарь и локальная орфография
 - [x] Автономное ядро Kotlin/JVM и симулятор редактора
 - [x] Проверить экспериментальные полноразмерные словари EN/RU и контекстную модель
+- [x] Реализовать независимое персональное обучение на Kotlin/JVM
 - [ ] Улучшить автоматическое исправление смешанных ошибок и покрытие русских предсказаний
-- [ ] Реализовать независимое персональное обучение
 - [ ] Заменить закрытые зависимости и расширить совместимость с Android
 - [ ] Проверить строгий режим 16 КиБ и оптимизировать производительность
 - [ ] Выпустить первый полностью независимый публичный APK
@@ -109,7 +109,7 @@ Kotlin, Android SDK, InputMethodService и Canvas для клавиатуры, J
 
 ## Независимый движок и сборка
 
-[Ядро Kotlin/JVM](prototype/) работает в симуляторе редактора. Оно обрабатывает раскладки EN/RU, касания, жесты, composing и выбор вариантов. Изменения текста и ручное запоминание проходят через подтверждение редактором. Для проверки понадобятся JDK 17 или новее, оболочка sh и локальный компилятор Kotlin/JVM (проверенная версия 2.4.21) либо уже заполненный кеш компилятора Gradle. Из корня проекта выполните
+[Ядро Kotlin/JVM](prototype/) работает в симуляторе редактора. Оно обрабатывает раскладки EN/RU, касания, жесты, composing и выбор вариантов. В прототипе есть локальный персональный словарь с ручным добавлением, частотой использования и предсказанием следующего слова. Автоматическое обучение учитывает подтверждённое продолжение ввода. Проверки включают восстановление словаря в новом JVM-процессе и защищённые поля. Для запуска понадобятся JDK 17 или новее, оболочка sh и локальный компилятор Kotlin/JVM (проверенная версия 2.4.21) либо уже заполненный кеш компилятора Gradle. Из корня проекта выполните
 
 ```sh
 sh prototype/verify.sh
@@ -236,8 +236,8 @@ Completed Android features refer to the private MVP. The prototype is tested sep
 - [x] Personal dictionary and local spell checker
 - [x] Standalone Kotlin/JVM engine foundation and editor simulator
 - [x] Evaluate experimental full-size EN/RU lexicons and a contextual model
+- [x] Implement independent personal learning on Kotlin/JVM
 - [ ] Improve automatic correction for mixed errors and Russian prediction coverage
-- [ ] Implement fully independent personal learning
 - [ ] Remove proprietary runtime dependencies and extend Android compatibility
 - [ ] Verify strict 16 KiB compatibility and optimize performance
 - [ ] Release the first fully independent public APK
@@ -246,7 +246,7 @@ Completed Android features refer to the private MVP. The prototype is tested sep
 
 ## Independent engine and build
 
-The [Kotlin/JVM engine foundation](prototype/) runs in an editor simulator and handles EN/RU layouts, touch, gestures, composing and candidate selection. Text changes and explicit word additions require editor acknowledgement. You'll need JDK 17 or newer, a POSIX shell and a local Kotlin/JVM compiler (tested with 2.4.21) or a populated Gradle compiler cache. From the project root, run
+The [Kotlin/JVM engine](prototype/) runs in an editor simulator and handles EN/RU layouts, touch, gestures, composing and candidate selection. The prototype has a local personal dictionary with explicit word additions, usage frequencies and next-word predictions. Automatic learning counts only after the editor confirms that typing continued. Checks cover dictionary recovery in a fresh JVM process and protected fields. You'll need JDK 17 or newer, a POSIX shell and a local Kotlin/JVM compiler (tested with 2.4.21) or a populated Gradle compiler cache. From the project root, run
 
 ```sh
 sh prototype/verify.sh

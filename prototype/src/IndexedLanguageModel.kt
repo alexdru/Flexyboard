@@ -36,6 +36,25 @@ data class CorrectionPolicy(
     }
 }
 
+/** Independent operating points. Null keeps the 09C experiment reproducible. */
+data class CorrectionProfile(
+    val policy: CorrectionPolicy,
+    val priorWeight: Double,
+    val searchRadius: Double,
+    val structuralCosts: Boolean = true,
+) {
+    init {
+        require(priorWeight in 0.0..0.10 && searchRadius in 1.0..1.8)
+    }
+
+    companion object {
+        val GEOMETRY = CorrectionProfile(CorrectionPolicy(.60, .12, .91, .39, .00010), .052, 1.54)
+        val STRUCTURAL = CorrectionProfile(CorrectionPolicy(.62, .12, 1.02, .38, .000085), .055, 1.62)
+        val RARE_FORMS = CorrectionProfile(CorrectionPolicy(.61, .12, .95, .37, .000070), .047, 1.46)
+        val FOCUSED = CorrectionProfile(CorrectionPolicy(.57, .13, 1.02, .38, .000085), .055, 1.30)
+    }
+}
+
 data class RankedCorrection(val spelling: String, val editCost: Double, val cost: Double)
 data class CorrectionResult(
     val ranked: List<RankedCorrection>,
@@ -52,6 +71,7 @@ class IndexedLanguageModel(
     private val budget: CorrectionBudget = CorrectionBudget(),
     private val correction: CorrectionPolicy = CorrectionPolicy(),
     private val nanoTime: () -> Long = System::nanoTime,
+    private val profiles: Map<InputLanguage, CorrectionProfile> = emptyMap(),
 ) : LanguageModel, StaticLexicon, PersonalCandidateModel {
     private val languages = packs.associate { it.tag to LanguageIndex(it) }
 
@@ -73,14 +93,21 @@ class IndexedLanguageModel(
     }
 
     override fun boundary(query: WordQuery, personal: PersonalLexicon): WordCandidates {
-        val result = boundary(query)
+        val result = rank(query)
         val raw = languageKey(query.raw)
-        if (raw.isEmpty() || raw.length > 64) return result
+        val ranked = result.ranked
+        if (raw.isEmpty() || raw.length > 64) return WordCandidates(ranked.map(RankedCorrection::spelling), result.automatic)
         // The user supplied these spellings. Keep suggestions explicit and bounded.
-        val personalVariants = personal.complete(query.language, raw.take(2), 8)
-            .filter { languageKey(it).startsWith(raw) && languageKey(it) != raw }
-        return result.copy(
-            alternatives = (personalVariants + result.alternatives).distinct().take(budget.maxAlternatives),
+        val personalVariants = personal.complete(query.language, raw, budget.maxAlternatives)
+        val contextual = personal.predict(query.language, query.previous, budget.maxAlternatives)
+            .map(::languageKey).toSet()
+        val alternatives = ranked.sortedBy {
+            val uses = personal.frequency(query.language, it.spelling)
+            val context = if (languageKey(it.spelling) in contextual) .10 else 0.0
+            it.cost - (.035 * ln(1.0 + uses)).coerceAtMost(.15) - context
+        }.map(RankedCorrection::spelling)
+        return WordCandidates(
+            alternatives = (personalVariants + alternatives).distinctBy(::languageKey).take(budget.maxAlternatives),
             automatic = result.automatic?.takeUnless { personal.contains(query.language, query.raw) },
         )
     }
@@ -102,30 +129,41 @@ class IndexedLanguageModel(
 
         val before = nanoTime()
         val context = index.context(query.previous, contextOrder)
-        val edits = EditCosts(raw, query, symbols, signal)
-        val search = RadixSearch(edits, budget, before, nanoTime) { id, cost ->
-            cost - priorBonus(context.probability(id), index.priorFloor)
+        val profile = profiles[query.language].takeIf { signal == CorrectionSignal.COMBINED }
+        val edits = EditCosts(raw, query, symbols, signal, profile?.structuralCosts == true)
+        val search = RadixSearch(edits, budget, before, nanoTime, profile?.searchRadius ?: 1.8,
+            profile != null) { id, cost ->
+            cost - priorBonus(context.probability(id), index.priorFloor, profile)
         }
         // Prefer searching frequent forms. The full range also allows rare and unweighted forms.
         if (index.active.size > 0) search.walk(index.active, budget.maxNodes * 2 / 3)
         if (!search.hasPlausibleSet()) search.walk(index.full, budget.maxNodes)
-        val matches = search.results()
+        val literal = index.words.find(raw)
+        val matches = search.results().let { results ->
+            if (literal >= 0 && profile != null) {
+                listOf(ScoredWord(literal, 0.0, -priorBonus(context.probability(literal), index.priorFloor, profile))) +
+                    results.filterNot { it.id == literal }.take(budget.maxAlternatives - 1)
+            } else results
+        }
         val ranked = matches.map { match ->
             RankedCorrection(matchCase(index.words.spelling(match.id), query.raw), match.edit, match.cost)
         }
         val best = matches.firstOrNull()
-        val automatic = if (best != null && !search.exhausted && index.words.find(raw) < 0 &&
-            permitsCorrection(query.raw, best, matches.getOrNull(1), context.probability(best.id), index.priorFloor))
+        val allOneScript = profile == null || raw.codePoints().filter(Character::isLetter)
+            .mapToObj(Character.UnicodeScript::of).distinct().limit(2).count() <= 1
+        val automatic = if (best != null && !search.exhausted && literal < 0 && allOneScript &&
+            permitsCorrection(query.raw, best, matches.getOrNull(1), context.probability(best.id), index.priorFloor,
+                profile?.policy ?: correction))
             ranked.first().spelling else null
         return CorrectionResult(ranked, automatic, search.visited, search.exhausted)
     }
 
-    private fun priorBonus(probability: Double, floor: Double): Double =
+    private fun priorBonus(probability: Double, floor: Double, profile: CorrectionProfile?): Double =
         (ln(probability / floor).coerceIn(0.0, 12.0)) *
-            if (signal == CorrectionSignal.COMBINED) .065 else .045
+            (profile?.priorWeight ?: if (signal == CorrectionSignal.COMBINED) .065 else .045)
 
     private fun permitsCorrection(raw: String, best: ScoredWord, runnerUp: ScoredWord?,
-                                  probability: Double, floor: Double): Boolean {
+                                  probability: Double, floor: Double, correction: CorrectionPolicy): Boolean {
         if (raw.length < 4 || raw.any(Char::isDigit)) return false
         if (signal != CorrectionSignal.COMBINED)
             return best.edit <= 1.2 && (runnerUp?.cost ?: Double.POSITIVE_INFINITY) - best.cost >= .18
@@ -234,9 +272,10 @@ private class EditCosts(
     query: WordQuery,
     val symbols: IntArray,
     private val signal: CorrectionSignal,
+    private val structural: Boolean,
 ) {
-    val transpose = if (signal == CorrectionSignal.COMBINED) .74 else 1.0
-    val insert = if (signal == CorrectionSignal.COMBINED) .84 else 1.0
+    val transpose = if (structural) .65 else if (signal == CorrectionSignal.COMBINED) .74 else 1.0
+    val insert = if (structural) .77 else if (signal == CorrectionSignal.COMBINED) .84 else 1.0
     private val alignment = query.raw.length == raw.length &&
         query.raw.codePointCount(0, query.raw.length) == symbols.size
     private val touch = if (signal == CorrectionSignal.EDIT_ONLY || !alignment) emptyMap() else
@@ -256,7 +295,8 @@ private class EditCosts(
         if (literal == null) emptyMap() else probabilities.mapValues { (_, probability) ->
             val gap = ln(literal / probability).coerceAtLeast(0.0)
             when (signal) {
-                CorrectionSignal.COMBINED -> (.22 + .32 * gap).coerceAtMost(1.0)
+                CorrectionSignal.COMBINED -> if (structural) (.19 + .29 * gap).coerceAtMost(1.0)
+                    else (.22 + .32 * gap).coerceAtMost(1.0)
                 CorrectionSignal.SPATIAL_09A -> (.12 + .16 * gap).coerceAtMost(1.0)
                 CorrectionSignal.EDIT_ONLY -> 1.0
             }
@@ -264,7 +304,9 @@ private class EditCosts(
     }
 
     fun delete(index: Int): Double = if (signal == CorrectionSignal.COMBINED &&
-        index > 0 && symbols[index - 1] == symbols[index]) .66 else insert
+        index > 0 && symbols[index - 1] == symbols[index]) {
+        if (structural) .57 else .66
+    } else insert
 
     fun substitute(index: Int, candidate: Int): Double {
         if (candidate == symbols[index]) return 0.0
@@ -280,9 +322,10 @@ private class RadixSearch(
     private val budget: CorrectionBudget,
     private val start: Long,
     private val clock: () -> Long,
+    private val radius: Double,
+    private val pruneTranspositions: Boolean,
     private val rank: (Int, Double) -> Double,
 ) {
-    private val radius = 1.8
     private val columns = edits.symbols.size + 1
     private val rows = Array(budget.maxWordScalars + 1) { DoubleArray(columns) }
     private val rowMinima = DoubleArray(rows.size)
@@ -376,7 +419,10 @@ private class RadixSearch(
             best = min(best, cost)
         }
         rowMinima[depth + 1] = best
-        if (best <= radius || rowMinima[depth] + edits.transpose <= radius) {
+        val canTranspose = if (best <= radius || !pruneTranspositions)
+            rowMinima[depth] + edits.transpose <= radius
+        else (2 until columns).any { col -> scalar == edits.symbols[col - 1] && prior[col - 2] + edits.transpose <= radius }
+        if (best <= radius || canTranspose) {
             descend(table, start, end, bytes + utf8Length(scalar), depth + 1, scalar)
         }
     }
@@ -384,19 +430,25 @@ private class RadixSearch(
 
 /** Scores neighboring keys in normalized geometry and keeps the original DOWN key as the literal. */
 class TrajectorySpatialModel : SpatialModel {
-    override fun observe(geometry: KeyboardGeometry, touch: TouchSample, shift: ShiftState): SpatialObservation? {
+    override fun observe(geometry: KeyboardGeometry, touch: TouchSample, shift: ShiftState): SpatialObservation? =
+        observeAdjusted(geometry, touch, shift) { SpatialAdjustment() }
+
+    internal fun observeAdjusted(geometry: KeyboardGeometry, touch: TouchSample, shift: ShiftState,
+                                 adjustment: (Int) -> SpatialAdjustment): SpatialObservation? {
         val raw = geometry.hit(touch.down)?.spec?.takeIf { it.action == KeyAction.TYPE }?.text(shift) ?: return null
         val drift = .16 + .28 * touch.durationMs.coerceAtMost(260) / 260.0
+        val adjustments = mutableMapOf<Int, SpatialAdjustment>()
         val options = geometry.keys.asSequence().filter { it.spec.action == KeyAction.TYPE }.map { key ->
             val bounds = key.bounds
-            val dx = (touch.down.x - bounds.center.x) / bounds.width
-            val dy = (touch.down.y - bounds.center.y) / bounds.height
+            val personal = adjustments.getOrPut(bounds.top) { adjustment(bounds.top) }
+            val dx = (touch.down.x - bounds.center.x) / bounds.width - personal.x
+            val dy = (touch.down.y - bounds.center.y) / bounds.height - personal.y
             val vx = (touch.dx / bounds.width).coerceIn(-1.0, 1.0)
             val vy = (touch.dy / bounds.height).coerceIn(-1.0, 1.0)
             val x = dx + drift * vx
             val y = dy + drift * vy
-            val varianceX = .20 + .08 * abs(vx)
-            val varianceY = .16 + .08 * abs(vy)
+            val varianceX = .20 * personal.scaleX + .08 * abs(vx)
+            val varianceY = .16 * personal.scaleY + .08 * abs(vy)
             val cost = .8 * (x * x / varianceX + y * y / varianceY) + .2 * (dx * dx + dy * dy)
             key.spec.text(shift) to cost
         }.sortedWith(compareBy<Pair<String, Double>> { it.second }.thenBy { it.first }).toList()

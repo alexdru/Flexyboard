@@ -7,7 +7,7 @@ sh prototype/verify.sh
 sh prototype/verify.sh bench
 ```
 
-The first command copies only the standalone inputs into an empty temporary directory and runs the editor simulator, the 33 numbered scenarios, the additional 09B checks, the 09C language pack and model checks, and the original 09A evaluation. The optional benchmark measures the original synthetic decoder. These checks require a local Kotlin/JVM toolchain and the repository's synthetic fixtures.
+The first command copies only the standalone inputs into an empty temporary directory. It runs the original 09A evaluation, the editor simulator, the 33 numbered scenarios and additional 09B checks, the 09C language model checks and the 09D personal learning checks. The latter include recovering a dictionary in a fresh JVM process. The optional benchmark measures the original synthetic decoder. These checks require a local Kotlin/JVM toolchain and the repository's synthetic fixtures.
 
 From the same root, `./gradlew --offline --no-daemon check` runs the JVM checks. Cache the Gradle distribution pinned in the wrapper before running offline.
 
@@ -29,6 +29,15 @@ sh prototype/run.sh evaluate "$packs"
 ```
 
 Add `--offline` to the preparation command once the input cache is populated. The generator verifies each cached file and writes a local manifest with processing parameters, the generator digest and the resulting package digests. Calibration selects a policy using the fixed calibration fixture. Evaluation checks the chosen policy and the corresponding pack digests before loading the separate evaluation fixture. Both JVM commands run offline.
+
+Run the 09D comparison against the same generated FLM1 packs.
+
+```sh
+sh prototype/verify.sh calibrate-09d "$packs"
+sh prototype/verify.sh evaluate-09d "$packs"
+```
+
+The comparison preserves the 09C calibration and results. The 09D calibration selects a profile per language and records the inputs in `calibrated-09d.txt`. Evaluation verifies the calibration fixture and pack digests and reports the 09C baseline, 09D with the selected profile, 09D with learned usage, a separate biased-touch experiment and host timings. Personal dictionary fixtures use synthetic input and temporary files.
 
 The experimental packs use full ESDB and Goudron lexicons within the engine's token rules. Each pack gets frequency and context data from a separately identified source. The main context experiment uses OPUS Tatoeba EN/RU v2026-07-08. The Google Books 20200217 comparison uses 4 MiB from one compressed shard per language and n-gram order. Those slices have narrow lexical coverage. The wordfreq comparison changes the unigram prior while retaining the Tatoeba context tables. [Google Books data and terms](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) · [OPUS Tatoeba](https://opus.nlpl.eu/datasets/Tatoeba) · [wordfreq data license](https://pypi.org/project/wordfreq/3.1.1/#license)
 
