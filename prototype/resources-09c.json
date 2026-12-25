@@ -1,0 +1,130 @@
+[
+  {
+    "file": "esdb.tar.bz2",
+    "url": "https://github.com/en-wl/wordlist/releases/download/rel-2026.02.25/aspell6-en-2026.02.25-0.tar.bz2",
+    "version": "rel-2026.02.25",
+    "license": "SCOWLv2 and affix notices",
+    "sha256": "77a5cb437c45d1115f3b593802c20651d8c93803ed1073278dc1a1240016f10d",
+    "bytes": 185418
+  },
+  {
+    "file": "goudron.txt.gz",
+    "url": "https://github.com/Goudron/ru-spelling-dictionary/releases/download/v1.0.9/ru_RU.txt.gz",
+    "version": "1.0.9",
+    "license": "MPL-2.0 plus upstream notice",
+    "sha256": "8ac7fbc26204d437d3e8be8609ba6a6e2a0afae17548cdfa0ff01c13de55e3fa",
+    "bytes": 9512549
+  },
+  {
+    "file": "wordfreq.whl",
+    "url": "https://files.pythonhosted.org/packages/24/61/62835c475d69872d30689f284497853fe33fe1d6dd18f57346d13305861d/wordfreq-3.1.1-py3-none-any.whl",
+    "version": "3.1.1",
+    "license": "CC-BY-SA-4.0 data plus source notices",
+    "sha256": "4b1c6ecffc6198be3396d5cf871c4423ca71c907c231348d352dd54d62b97473",
+    "bytes": 56834549
+  },
+  {
+    "file": "opencorpora.whl",
+    "url": "https://files.pythonhosted.org/packages/b0/67/469e9e52d046863f5959928794d3067d455a77f580bf4a662630a43eb426/pymorphy3_dicts_ru-2.4.417150.4580142-py2.py3-none-any.whl",
+    "version": "2.4.417150.4580142",
+    "license": "CC-BY-SA-3.0 data",
+    "sha256": "718bac64c73c10c16073a199402657283d9b64c04188b694f6d3e9b0d85440f4",
+    "bytes": 8442043
+  },
+  {
+    "file": "tatoeba.zip",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2026-07-08/moses/en-ru.txt.zip",
+    "version": "2026-07-08",
+    "license": "CC-BY-2.0-FR",
+    "sha256": "79938819b473fd4cf3f522b884601c36a19bbe6f28cd27b2c607cea708da18ec",
+    "bytes": 12669062
+  },
+  {
+    "file": "unimorph-eng.tsv",
+    "url": "https://raw.githubusercontent.com/unimorph/eng/66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b/eng",
+    "version": "66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b",
+    "license": "CC-BY-SA-3.0 declared in repository README",
+    "sha256": "20a191cefdc7cad6fa74b00f49d6f658684f17b14541aae372e5a3d5a8c15c67",
+    "bytes": 18022905
+  },
+  {
+    "file": "unimorph-rus.tsv",
+    "url": "https://raw.githubusercontent.com/unimorph/rus/50dcabfd0a04bd4d187ffb0d5cdd54af94863dec/rus",
+    "version": "50dcabfd0a04bd4d187ffb0d5cdd54af94863dec",
+    "license": "CC-BY-SA-3.0 declared in repository README",
+    "sha256": "6c13f849fc12844b23f46e70a02a45a2f537e60c62c8ffd8798bdff3991dc880",
+    "bytes": 25151401
+  },
+  {
+    "file": "google-eng-1.slice",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/eng/1-00012-of-00024.gz",
+    "version": "20200217",
+    "license": "CC-BY-3.0",
+    "sha256": "b09861bc5535a61b46d5c12eaca72a0b916c4a8916d27b2e9c6603798e8a981a",
+    "bytes": 4194304,
+    "range": [
+      0,
+      4194303
+    ]
+  },
+  {
+    "file": "google-eng-2-natural.slice",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/eng/2-00370-of-00589.gz",
+    "version": "20200217",
+    "license": "CC-BY-3.0",
+    "sha256": "d07e0eb5680989da33809384520a3d0c412b81b920bf606191119402a0733154",
+    "bytes": 4194304,
+    "range": [
+      0,
+      4194303
+    ]
+  },
+  {
+    "file": "google-eng-3.slice",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/eng/3-03440-of-06881.gz",
+    "version": "20200217",
+    "license": "CC-BY-3.0",
+    "sha256": "b0aa34e9116e838bf1bf9bdd0b0e2f725d5f34a5c50344839ea51a75ddcdc882",
+    "bytes": 4194304,
+    "range": [
+      0,
+      4194303
+    ]
+  },
+  {
+    "file": "google-rus-1.slice",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/rus/1-00000-of-00002.gz",
+    "version": "20200217",
+    "license": "CC-BY-3.0",
+    "sha256": "6e092b73b1960c7a7c0e1992797ba950e247879119150770d316ef6dfea659ea",
+    "bytes": 4194304,
+    "range": [
+      0,
+      4194303
+    ]
+  },
+  {
+    "file": "google-rus-2.slice",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/rus/2-00033-of-00069.gz",
+    "version": "20200217",
+    "license": "CC-BY-3.0",
+    "sha256": "daa6b0560949eeca2d1945e8a85da626f5eedb2974575bc15b17834093fe9252",
+    "bytes": 4194304,
+    "range": [
+      0,
+      4194303
+    ]
+  },
+  {
+    "file": "google-rus-3.slice",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/rus/3-00235-of-00471.gz",
+    "version": "20200217",
+    "license": "CC-BY-3.0",
+    "sha256": "fd98ce5f9f507640db35f12fab92d5621aecf86aa382679f9be2865627b3b0cd",
+    "bytes": 4194304,
+    "range": [
+      0,
+      4194303
+    ]
+  }
+]

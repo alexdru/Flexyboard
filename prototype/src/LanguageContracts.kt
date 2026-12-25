@@ -26,6 +26,11 @@ interface LanguageModel {
     fun next(language: InputLanguage, previous: List<String>, limit: Int): List<String>
 }
 
+/** An optional view supplied only in editor policies that allow personalization. */
+interface PersonalCandidateModel : LanguageModel {
+    fun boundary(query: WordQuery, personal: PersonalLexicon): WordCandidates
+}
+
 enum class PersonalEntrySource { MANUAL }
 
 data class PersonalEntry(
@@ -45,6 +50,10 @@ interface PersonalDictionary {
     fun remove(language: InputLanguage, spelling: String): Boolean
 }
 
+interface PersonalLexicon : PersonalDictionary {
+    fun complete(language: InputLanguage, prefix: String, limit: Int): List<String>
+}
+
 internal fun isWord(text: String): Boolean = text.isNotEmpty() &&
     text.codePoints().allMatch {
         Character.isLetterOrDigit(it) || it == 39 || it == 0x2019 ||
@@ -54,7 +63,7 @@ internal fun isWord(text: String): Boolean = text.isNotEmpty() &&
 internal fun normalized(text: String) = Normalizer.normalize(text, Normalizer.Form.NFC)
 internal fun comparisonKey(text: String) = normalized(normalized(text).lowercase(Locale.ROOT))
 
-class MemoryDictionary(restored: Iterable<PersonalEntry> = emptyList()) : PersonalDictionary {
+class MemoryDictionary(restored: Iterable<PersonalEntry> = emptyList()) : PersonalLexicon {
     private val entries = mutableMapOf<Pair<InputLanguage, String>, PersonalEntry>()
 
     init {
@@ -72,6 +81,13 @@ class MemoryDictionary(restored: Iterable<PersonalEntry> = emptyList()) : Person
     )
 
     override fun contains(language: InputLanguage, spelling: String) = (language to comparisonKey(spelling)) in entries
+
+    override fun complete(language: InputLanguage, prefix: String, limit: Int): List<String> {
+        val key = comparisonKey(prefix)
+        if (key.isEmpty() || limit <= 0) return emptyList()
+        return entries.values.asSequence().filter { it.language == language && it.comparisonKey.startsWith(key) }
+            .sortedBy(PersonalEntry::comparisonKey).take(limit).map(PersonalEntry::spelling).toList()
+    }
 
     override fun remember(language: InputLanguage, spelling: String): DictionaryWrite {
         if (spelling.length > 64 || !isWord(spelling)) return DictionaryWrite.REFUSED

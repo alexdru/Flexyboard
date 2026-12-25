@@ -316,7 +316,11 @@ class InputEngine(
             if (word != null && !word.accepted) {
                 add(Candidate(CandidateKind.RAW, word.raw))
                 if (word.suffix.isEmpty()) {
-                    addAll(choices(model.lexicon.complete(language, word.raw, CANDIDATE_LIMIT))
+                    val personal = dictionary.takeIf { policy.personal && model is PersonalCandidateModel }
+                        as? PersonalLexicon
+                    val prefix = personal?.complete(language, word.raw, CANDIDATE_LIMIT).orEmpty() +
+                        model.lexicon.complete(language, word.raw, CANDIDATE_LIMIT)
+                    addAll(choices(prefix)
                         .filter { it != word.raw }.map { Candidate(CandidateKind.PREFIX, it) })
                 } else {
                     addAll(word.variants.drop(1).map { Candidate(CandidateKind.CORRECTION, it) })
@@ -436,7 +440,9 @@ class InputEngine(
         if (!canDecode()) return word
         val known = model.lexicon.contains(language, word.raw) ||
             (policy.personal && dictionary.contains(language, word.raw))
-        val ranked = model.boundary(WordQuery(language, word.raw, word.observations, context(word.start)))
+        val query = WordQuery(language, word.raw, word.observations, context(word.start))
+        val ranked = if (policy.personal && model is PersonalCandidateModel && dictionary is PersonalLexicon)
+            model.boundary(query, dictionary) else model.boundary(query)
         val automatic = ranked.automatic?.takeIf { choices(listOf(it)).isNotEmpty() && it != word.raw }
         val variants = (listOf(word.raw) + listOfNotNull(automatic) + choices(ranked.alternatives))
             .distinct().take(CANDIDATE_LIMIT)

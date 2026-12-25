@@ -98,8 +98,8 @@ Kotlin, Android SDK, InputMethodService и Canvas для клавиатуры, J
 - [x] Каталог эмодзи, история буфера и шаблоны
 - [x] Личный словарь и локальная орфография
 - [x] Автономное ядро Kotlin/JVM и симулятор редактора
-- [ ] Подготовить открытые языковые модели EN/RU
-- [ ] Улучшить пространственную коррекцию и предсказания по контексту
+- [x] Проверить экспериментальные полноразмерные словари EN/RU и контекстную модель
+- [ ] Улучшить автоматическое исправление смешанных ошибок и покрытие русских предсказаний
 - [ ] Реализовать независимое персональное обучение
 - [ ] Заменить закрытые зависимости и расширить совместимость с Android
 - [ ] Проверить строгий режим 16 КиБ и оптимизировать производительность
@@ -115,7 +115,7 @@ Kotlin, Android SDK, InputMethodService и Canvas для клавиатуры, J
 sh prototype/verify.sh
 ```
 
-Проверка собирает временную копию без Android SDK и загрузки данных, затем выполняет 33 сценария спецификации и дополнительные проверки. Аргумент `bench` добавляет измерения исходного эксперимента на 50 тестовых словах для каждого языка. [Спецификация движка](docs/INPUT_ENGINE_SPEC.md)
+Проверка собирает временную копию без Android SDK и загрузки данных, затем выполняет 33 сценария спецификации и тесты языкового индекса. Аргумент `bench` добавляет измерения исходного эксперимента на 50 словах для каждого языка. Для полноразмерных EN/RU словарей есть отдельный локальный конвейер. [Спецификация движка](docs/INPUT_ENGINE_SPEC.md) · [Сборка и языковой эксперимент](docs/BUILDING.md)
 
 В [app/](app/) собрана для ознакомления часть Android-кода. Для локальной клавиатуры пока нужны закрытый движок Fleksy, его привязки и языковые пакеты. Они остаются локально и не загружаются автоматически. В чистом clone `./gradlew check` проверяет JVM-прототип. Полная Android-сборка станет возможна после миграции.
 
@@ -235,8 +235,8 @@ Completed Android features refer to the private MVP. The prototype is tested sep
 - [x] Emoji catalog, clipboard history and snippets
 - [x] Personal dictionary and local spell checker
 - [x] Standalone Kotlin/JVM engine foundation and editor simulator
-- [ ] Prepare open English and Russian language models
-- [ ] Improve spatial autocorrection and contextual word prediction
+- [x] Evaluate experimental full-size EN/RU lexicons and a contextual model
+- [ ] Improve automatic correction for mixed errors and Russian prediction coverage
 - [ ] Implement fully independent personal learning
 - [ ] Remove proprietary runtime dependencies and extend Android compatibility
 - [ ] Verify strict 16 KiB compatibility and optimize performance
@@ -252,7 +252,7 @@ The [Kotlin/JVM engine foundation](prototype/) runs in an editor simulator and h
 sh prototype/verify.sh
 ```
 
-The script builds a temporary copy without the Android SDK or data downloads, then runs the 33 specification scenarios and additional checks. Add `bench` to measure the original experiment with 50 test words per language. [Input engine specification in Russian](docs/INPUT_ENGINE_SPEC.md)
+The script builds a temporary copy without the Android SDK or data downloads, then runs the 33 specification scenarios and language index checks. Add `bench` to measure the original experiment with 50 words per language. A separate local pipeline builds the full-size EN/RU lexicons and context models. [Input engine specification in Russian](docs/INPUT_ENGINE_SPEC.md) · [Build and language model experiments](docs/BUILDING.md)
 
 The [app/](app/) directory contains selected Android sources for review. The local keyboard still requires the proprietary Fleksy engine, bindings and language packs. The public snapshot excludes these components and never fetches them automatically. A complete Android build will follow the migration.
 

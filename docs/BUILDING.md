@@ -7,13 +7,32 @@ sh prototype/verify.sh
 sh prototype/verify.sh bench
 ```
 
-The first command copies only the standalone inputs into an empty temporary directory, checks for Android and vendor dependencies, and compiles and runs the editor simulator checks, the 33 numbered specification scenarios, additional contract checks and the original 09A evaluation. The optional benchmark measures the original synthetic decoder experiment. The checks use a synthetic model and no Android SDK, JNI, network or production dictionary.
+The first command copies only the standalone inputs into an empty temporary directory and runs the editor simulator, the 33 numbered scenarios, the additional 09B checks, the 09C language pack and model checks, and the original 09A evaluation. The optional benchmark measures the original synthetic decoder. These checks require a local Kotlin/JVM toolchain and the repository's synthetic fixtures.
 
-From the same root, `./gradlew --offline --no-daemon check` runs the prototype checks. For an offline run, cache Gradle 9.9.3 first. The wrapper may otherwise download Gradle itself.
+From the same root, `./gradlew --offline --no-daemon check` runs the JVM checks. Cache the Gradle distribution pinned in the wrapper before running offline.
 
 A clean clone runs the JVM checks. It includes the Android host, Kotlin adapter, build scripts, tests, comparison tools and synthetic scenarios. The recovered Java bindings, native libraries, vendor packs, Russian spelling index and two implementations under provenance review (EditorComposer and TouchClassifier) stay local. The Android app and resource probe therefore require additional local files. Comparison scripts can also require private reference runs. Keep device reports, traces and extracted materials out of Git.
 
 The root includes `:app` and `:engine:legacy` when the required local inputs are present. On an existing private development checkout, use `./gradlew --offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:verifyDebugArtifact`. No Gradle task downloads private inputs.
+
+## Full-size language model experiment
+
+Preparation uses Python 3.13, `msgpack` 1.1.2, and Aspell and prezip 0.60.8.1. The input lock lists the exact URLs, byte ranges, versions, licenses and SHA-256 digests. A fresh run fetches about 156 MB of source data and writes about 200 MB of language packs to the ignored `research/language-09c/` directory. [Input lock](../prototype/resources-09c.json)
+
+```sh
+python3 -m venv research/language-09c/tools
+research/language-09c/tools/bin/python -m pip install msgpack==1.1.2
+research/language-09c/tools/bin/python prototype/prepare-models.py
+packs="$(pwd)/research/language-09c/packs"
+sh prototype/run.sh calibrate "$packs"
+sh prototype/run.sh evaluate "$packs"
+```
+
+Add `--offline` to the preparation command once the input cache is populated. The generator verifies each cached file and writes a local manifest with processing parameters, the generator digest and the resulting package digests. Calibration selects a policy using the fixed calibration fixture. Evaluation checks the chosen policy and the corresponding pack digests before loading the separate evaluation fixture. Both JVM commands run offline.
+
+The experimental packs use full ESDB and Goudron lexicons within the engine's token rules. Each pack gets frequency and context data from a separately identified source. The main context experiment uses OPUS Tatoeba EN/RU v2026-07-08. The Google Books 20200217 comparison uses 4 MiB from one compressed shard per language and n-gram order. Those slices have narrow lexical coverage. The wordfreq comparison changes the unigram prior while retaining the Tatoeba context tables. [Google Books data and terms](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) · [OPUS Tatoeba](https://opus.nlpl.eu/datasets/Tatoeba) · [wordfreq data license](https://pypi.org/project/wordfreq/3.1.1/#license)
+
+Research packs and corpus fixtures generated from these sources stay local. Redistribution of derived files requires review of the applicable source notices, attribution and ShareAlike or source availability obligations for the exact contents.
 
 ## Reviewing changes before a commit
 
