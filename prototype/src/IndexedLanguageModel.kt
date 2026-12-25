@@ -42,6 +42,9 @@ data class CorrectionProfile(
     val priorWeight: Double,
     val searchRadius: Double,
     val structuralCosts: Boolean = true,
+    val bandedSearch: Boolean = false,
+    val evidence: CorrectionEvidence? = null,
+    val guardAmbiguity: Boolean = false,
 ) {
     init {
         require(priorWeight in 0.0..0.10 && searchRadius in 1.0..1.8)
@@ -52,7 +55,24 @@ data class CorrectionProfile(
         val STRUCTURAL = CorrectionProfile(CorrectionPolicy(.62, .12, 1.02, .38, .000085), .055, 1.62)
         val RARE_FORMS = CorrectionProfile(CorrectionPolicy(.61, .12, .95, .37, .000070), .047, 1.46)
         val FOCUSED = CorrectionProfile(CorrectionPolicy(.57, .13, 1.02, .38, .000085), .055, 1.30)
+        val BANDED = FOCUSED.copy(bandedSearch = true)
+        val SAFER = BANDED.copy(guardAmbiguity = true)
+        val GUARDED = FOCUSED.copy(policy = CorrectionPolicy(.57, .13, 1.0, .38, .000075),
+            priorWeight = .056, searchRadius = 1.43, bandedSearch = true, evidence = CorrectionEvidence.GUARDED,
+            guardAmbiguity = true)
+        val BALANCED = GUARDED.copy(policy = CorrectionPolicy(.59, .13, 1.01, .38, .000068),
+            priorWeight = .061, searchRadius = 1.45, evidence = CorrectionEvidence.BALANCED)
+        val CONTEXTUAL = BALANCED.copy(policy = CorrectionPolicy(.61, .13, 1.02, .38, .000060),
+            priorWeight = .064, searchRadius = 1.49, evidence = CorrectionEvidence.CONTEXTUAL)
+        val COMPACT = CONTEXTUAL.copy(searchRadius = 1.24)
+        val COMPACT_GUARDED = GUARDED.copy(searchRadius = 1.20)
     }
+}
+
+enum class CorrectionEvidence(val singleMargin: Double, val strongMargin: Double, val compoundMargin: Double) {
+    GUARDED(.36, .24, .45),
+    BALANCED(.31, .19, .40),
+    CONTEXTUAL(.28, .17, .36),
 }
 
 data class RankedCorrection(val spelling: String, val editCost: Double, val cost: Double)
@@ -61,6 +81,8 @@ data class CorrectionResult(
     val automatic: String?,
     val visited: Int,
     val budgetExhausted: Boolean,
+    val examined: Int = 0,
+    val activeLimited: Boolean = false,
 )
 
 /** Use explicitly in an independent session. Dictionaries and n-gram data never leave the process. */
@@ -130,13 +152,15 @@ class IndexedLanguageModel(
         val before = nanoTime()
         val context = index.context(query.previous, contextOrder)
         val profile = profiles[query.language].takeIf { signal == CorrectionSignal.COMBINED }
-        val edits = EditCosts(raw, query, symbols, signal, profile?.structuralCosts == true)
+        val edits = EditCosts(raw, query, symbols, signal, profile?.structuralCosts == true, profile?.evidence != null)
         val search = RadixSearch(edits, budget, before, nanoTime, profile?.searchRadius ?: 1.8,
-            profile != null) { id, cost ->
+            profile != null, profile?.bandedSearch == true) { id, cost ->
             cost - priorBonus(context.probability(id), index.priorFloor, profile)
         }
         // Prefer searching frequent forms. The full range also allows rare and unweighted forms.
-        if (index.active.size > 0) search.walk(index.active, budget.maxNodes * 2 / 3)
+        val activeLimit = budget.maxNodes * 2 / 3
+        if (index.active.size > 0) search.walk(index.active, activeLimit)
+        val activeLimited = index.active.size > 0 && search.visited >= activeLimit
         if (!search.hasPlausibleSet()) search.walk(index.full, budget.maxNodes)
         val literal = index.words.find(raw)
         val matches = search.results().let { results ->
@@ -149,13 +173,78 @@ class IndexedLanguageModel(
             RankedCorrection(matchCase(index.words.spelling(match.id), query.raw), match.edit, match.cost)
         }
         val best = matches.firstOrNull()
-        val allOneScript = profile == null || raw.codePoints().filter(Character::isLetter)
-            .mapToObj(Character.UnicodeScript::of).distinct().limit(2).count() <= 1
-        val automatic = if (best != null && !search.exhausted && literal < 0 && allOneScript &&
-            permitsCorrection(query.raw, best, matches.getOrNull(1), context.probability(best.id), index.priorFloor,
-                profile?.policy ?: correction))
-            ranked.first().spelling else null
-        return CorrectionResult(ranked, automatic, search.visited, search.exhausted)
+        val automatic = best?.takeIf {
+            !search.exhausted && literal < 0 && (profile == null || singleScript(symbols))
+        }?.let {
+            val evidence = profile?.evidence
+            val runner = matches.getOrNull(1)
+            val policy = profile?.policy ?: correction
+            val allowed = if (evidence == null)
+                permitsCorrection(query.raw, best, runner, context.probability(best.id), index.priorFloor, policy)
+            else !activeLimited && permitsWithEvidence(query, raw, index.words.spelling(best.id), best, runner,
+                context, evidence, policy)
+            val ambiguous = allowed && profile?.guardAmbiguity == true &&
+                insufficientEvidence(query, raw, index.words, matches, context, index.priorFloor, policy)
+            ranked.first().spelling.takeIf { allowed && !ambiguous }
+        }
+        return CorrectionResult(ranked, automatic, search.visited, search.exhausted, search.examined, activeLimited)
+    }
+
+    private fun singleScript(symbols: IntArray): Boolean {
+        var script: Character.UnicodeScript? = null
+        for (symbol in symbols) {
+            if (!Character.isLetter(symbol)) continue
+            val current = Character.UnicodeScript.of(symbol)
+            if (script != null && script != current) return false
+            script = current
+        }
+        return true
+    }
+
+    private fun insufficientEvidence(query: WordQuery, raw: String, words: PackedWords, matches: List<ScoredWord>,
+                                     context: Prior, floor: Double, policy: CorrectionPolicy): Boolean {
+        val best = matches.first()
+        val target = words.spelling(best.id)
+        val probability = context.probability(best.id)
+        val attested = context.attested(best.id)
+        if (probability <= floor || target.length < 4 && !attested) return true
+        if (attested) return false
+        if (query.observations.isEmpty() && raw.length == target.length + 1 &&
+            raw.startsWith(target) && raw.last() == raw[raw.lastIndex - 1]) return true
+        // A sparse prior and a credible neighboring inflection make a missing-letter correction ambiguous.
+        return probability < policy.centeredMinimumProbability && matches.asSequence().drop(1).any { alternative ->
+            alternative.edit <= 1.24 && context.probability(alternative.id) >= 4 * probability &&
+                words.spelling(alternative.id).let { spelling ->
+                    abs(spelling.length - target.length) == 1 && editShape(target, spelling) != EditShape.COMPOUND
+                }
+        }
+    }
+
+    private fun permitsWithEvidence(query: WordQuery, raw: String, target: String, best: ScoredWord,
+                                    runner: ScoredWord?, context: Prior, evidence: CorrectionEvidence,
+                                    policy: CorrectionPolicy): Boolean {
+        if (raw.length < 4 || raw.any(Char::isDigit) || query.raw.first().isUpperCase()) return false
+        val confidence = min(runner?.cost ?: Double.POSITIVE_INFINITY, .85) - best.cost
+        val probability = context.probability(best.id)
+        val attested = context.attested(best.id)
+        return when (editShape(raw, target)) {
+            EditShape.SUBSTITUTION -> when {
+                best.edit <= policy.spatialCeiling -> confidence >= policy.spatialMargin
+                best.edit < 1.0 -> raw.length >= 5 && confidence >=
+                    (if (attested) evidence.strongMargin else evidence.singleMargin) &&
+                    probability >= policy.centeredMinimumProbability
+                else -> attested && raw.length >= 6 && confidence >= evidence.singleMargin
+            }
+            EditShape.SWAP, EditShape.REPEAT, EditShape.MISSING, EditShape.EXTRA ->
+                best.edit <= policy.centeredCeiling && confidence >=
+                    (if (attested || raw.length >= 7 && query.observations.isNotEmpty())
+                        evidence.strongMargin else evidence.singleMargin) &&
+                    probability >= policy.centeredMinimumProbability
+            EditShape.COMPOUND ->
+                raw.length >= 5 && query.observations.isNotEmpty() &&
+                    (best.edit <= .54 && confidence >= evidence.strongMargin ||
+                        attested && best.edit <= 1.18 && confidence >= evidence.compoundMargin)
+        }
     }
 
     private fun priorBonus(probability: Double, floor: Double, profile: CorrectionProfile?): Double =
@@ -176,6 +265,28 @@ class IndexedLanguageModel(
             probability >= correction.centeredMinimumProbability
         return boundary || centered
     }
+}
+
+internal enum class EditShape { SUBSTITUTION, SWAP, REPEAT, MISSING, EXTRA, COMPOUND }
+
+internal fun editShape(raw: String, target: String): EditShape {
+    val common = minOf(raw.length, target.length)
+    var first = 0
+    while (first < common && raw[first] == target[first]) first++
+    if (raw.length == target.length && first < common) {
+        if (raw.regionMatches(first + 1, target, first + 1, common - first - 1)) return EditShape.SUBSTITUTION
+        if (first + 1 < common && raw[first] == target[first + 1] && raw[first + 1] == target[first] &&
+            raw.regionMatches(first + 2, target, first + 2, common - first - 2)) return EditShape.SWAP
+    }
+    val longer = if (raw.length > target.length) raw else target
+    val shorter = if (raw.length > target.length) target else raw
+    if (longer.length - shorter.length == 1 &&
+        longer.regionMatches(first + 1, shorter, first, shorter.length - first)) {
+        if (longer.getOrNull(first - 1) == longer[first] || longer.getOrNull(first + 1) == longer[first])
+            return EditShape.REPEAT
+        return if (raw.length < target.length) EditShape.MISSING else EditShape.EXTRA
+    }
+    return EditShape.COMPOUND
 }
 
 private fun matchCase(word: String, raw: String): String = when {
@@ -264,6 +375,8 @@ private class Prior(
     fun probability(word: Int) =
         trigram.interpolate(word, bigram.interpolate(word, unigram(word), 20.0), 12.0)
 
+    fun attested(word: Int): Boolean = (trigram.counts[word] ?: 0) >= 2 || (bigram.counts[word] ?: 0) >= 2
+
     fun candidates(): Set<Int> = frequent.toSet() + bigram.counts.keys + trigram.counts.keys
 }
 
@@ -273,9 +386,13 @@ private class EditCosts(
     val symbols: IntArray,
     private val signal: CorrectionSignal,
     private val structural: Boolean,
+    private val refined: Boolean,
 ) {
     val transpose = if (structural) .65 else if (signal == CorrectionSignal.COMBINED) .74 else 1.0
     val insert = if (structural) .77 else if (signal == CorrectionSignal.COMBINED) .84 else 1.0
+    val minimumGap = if (refined) .53 else if (structural) .57 else if (signal == CorrectionSignal.COMBINED) .66 else 1.0
+    fun insertAfter(parent: Int, scalar: Int) = if (refined && parent == scalar) .53 else insert
+
     private val alignment = query.raw.length == raw.length &&
         query.raw.codePointCount(0, query.raw.length) == symbols.size
     private val touch = if (signal == CorrectionSignal.EDIT_ONLY || !alignment) emptyMap() else
@@ -292,15 +409,16 @@ private class EditCosts(
                 lower.codePointAt(0) to weight else null
         }?.toMap().orEmpty()
         val literal = probabilities[symbols[index]]
-        if (literal == null) emptyMap() else probabilities.mapValues { (_, probability) ->
-            val gap = ln(literal / probability).coerceAtLeast(0.0)
+        if (literal == null) SubstitutionCosts.EMPTY else SubstitutionCosts(probabilities.mapValues { (_, probability) ->
+            val gap = ln(literal / probability).coerceAtLeast(if (refined) -.5 else 0.0)
             when (signal) {
-                CorrectionSignal.COMBINED -> if (structural) (.19 + .29 * gap).coerceAtMost(1.0)
+                CorrectionSignal.COMBINED -> if (refined) (.17 + .28 * gap).coerceIn(.12, 1.0)
+                    else if (structural) (.19 + .29 * gap).coerceAtMost(1.0)
                     else (.22 + .32 * gap).coerceAtMost(1.0)
                 CorrectionSignal.SPATIAL_09A -> (.12 + .16 * gap).coerceAtMost(1.0)
                 CorrectionSignal.EDIT_ONLY -> 1.0
             }
-        }
+        })
     }
 
     fun delete(index: Int): Double = if (signal == CorrectionSignal.COMBINED &&
@@ -310,7 +428,21 @@ private class EditCosts(
 
     fun substitute(index: Int, candidate: Int): Double {
         if (candidate == symbols[index]) return 0.0
-        return substitutionCosts[index][candidate] ?: 1.0
+        return substitutionCosts[index].get(candidate)
+    }
+}
+
+private class SubstitutionCosts(costs: Map<Int, Double>) {
+    private val symbols = costs.keys.toIntArray()
+    private val values = costs.values.toDoubleArray()
+
+    fun get(symbol: Int): Double {
+        for (index in symbols.indices) if (symbols[index] == symbol) return values[index]
+        return 1.0
+    }
+
+    companion object {
+        val EMPTY = SubstitutionCosts(emptyMap())
     }
 }
 
@@ -324,16 +456,22 @@ private class RadixSearch(
     private val clock: () -> Long,
     private val radius: Double,
     private val pruneTranspositions: Boolean,
+    banded: Boolean,
     private val rank: (Int, Double) -> Double,
 ) {
     private val columns = edits.symbols.size + 1
-    private val rows = Array(budget.maxWordScalars + 1) { DoubleArray(columns) }
+    // Any alignment crossing this band has spent more than the radius on insertions or deletions alone.
+    private val band = if (banded) (radius / edits.minimumGap).toInt() else budget.maxWordScalars
+    private val maxDepth = minOf(budget.maxWordScalars, edits.symbols.size + band)
+    private val rows = Array(maxDepth + 1) { DoubleArray(columns) }
     private val rowMinima = DoubleArray(rows.size)
     private val ordering = compareBy(ScoredWord::cost, ScoredWord::id)
     private val top = PriorityQueue(ordering.reversed())
     private var passLimit = 0
 
     var visited = 0
+        private set
+    var examined = 0
         private set
     var exhausted = false
         private set
@@ -354,6 +492,7 @@ private class RadixSearch(
     fun results() = top.sortedWith(ordering)
 
     private fun offer(id: Int, edit: Double) {
+        examined++
         if (edit > radius || top.any { it.id == id }) return
         val score = ScoredWord(id, edit, rank(id, edit))
         if (top.size < budget.maxAlternatives) top.add(score)
@@ -377,10 +516,10 @@ private class RadixSearch(
         val row = rows[depth]
         var cursor = start
         if (table.length(cursor) == bytes) {
-            offer(table.id(cursor), row.last())
+            if (abs(depth - edits.symbols.size) <= band) offer(table.id(cursor), row.last())
             cursor++
         }
-        if (depth == budget.maxWordScalars || cursor == end) return
+        if (depth == maxDepth || cursor == end) return
         val preferred = edits.symbols.getOrElse(depth) { -1 }
         val ahead = if (preferred >= 0) table.lowerScalar(cursor, end, bytes, preferred) else end
         val after = if (ahead < end && table.scalar(ahead, bytes) == preferred)
@@ -405,11 +544,16 @@ private class RadixSearch(
         visited++
         val prior = rows[depth]
         val next = rows[depth + 1]
-        next[0] = prior[0] + edits.insert
-        var best = next[0]
-        for (col in 1 until columns) {
+        val insertion = edits.insertAfter(parent, scalar)
+        val length = depth + 1
+        val first = maxOf(1, length - band)
+        val last = minOf(columns - 1, length + band)
+        next[first - 1] = if (first == 1 && length <= band) prior[0] + insertion else Double.POSITIVE_INFINITY
+        if (last < columns - 1) next[last + 1] = Double.POSITIVE_INFINITY
+        var best = next[first - 1]
+        for (col in first..last) {
             var cost = minOf(
-                prior[col] + edits.insert,
+                prior[col] + insertion,
                 next[col - 1] + edits.delete(col - 1),
                 prior[col - 1] + edits.substitute(col - 1, scalar),
             )
@@ -421,7 +565,11 @@ private class RadixSearch(
         rowMinima[depth + 1] = best
         val canTranspose = if (best <= radius || !pruneTranspositions)
             rowMinima[depth] + edits.transpose <= radius
-        else (2 until columns).any { col -> scalar == edits.symbols[col - 1] && prior[col - 2] + edits.transpose <= radius }
+        else {
+            val low = maxOf(2, depth - band + 2)
+            val high = minOf(columns - 1, depth + band + 2)
+            (low..high).any { col -> scalar == edits.symbols[col - 1] && prior[col - 2] + edits.transpose <= radius }
+        }
         if (best <= radius || canTranspose) {
             descend(table, start, end, bytes + utf8Length(scalar), depth + 1, scalar)
         }
@@ -429,14 +577,15 @@ private class RadixSearch(
 }
 
 /** Scores neighboring keys in normalized geometry and keeps the original DOWN key as the literal. */
-class TrajectorySpatialModel : SpatialModel {
+class TrajectorySpatialModel(private val refined: Boolean = false) : SpatialModel {
     override fun observe(geometry: KeyboardGeometry, touch: TouchSample, shift: ShiftState): SpatialObservation? =
         observeAdjusted(geometry, touch, shift) { SpatialAdjustment() }
 
     internal fun observeAdjusted(geometry: KeyboardGeometry, touch: TouchSample, shift: ShiftState,
                                  adjustment: (Int) -> SpatialAdjustment): SpatialObservation? {
         val raw = geometry.hit(touch.down)?.spec?.takeIf { it.action == KeyAction.TYPE }?.text(shift) ?: return null
-        val drift = .16 + .28 * touch.durationMs.coerceAtMost(260) / 260.0
+        val duration = touch.durationMs.coerceAtMost(260) / 260.0
+        val drift = if (refined) .24 + .16 * duration else .16 + .28 * duration
         val adjustments = mutableMapOf<Int, SpatialAdjustment>()
         val options = geometry.keys.asSequence().filter { it.spec.action == KeyAction.TYPE }.map { key ->
             val bounds = key.bounds
@@ -447,8 +596,9 @@ class TrajectorySpatialModel : SpatialModel {
             val vy = (touch.dy / bounds.height).coerceIn(-1.0, 1.0)
             val x = dx + drift * vx
             val y = dy + drift * vy
-            val varianceX = .20 * personal.scaleX + .08 * abs(vx)
-            val varianceY = .16 * personal.scaleY + .08 * abs(vy)
+            // A short tap provides less position evidence. Widen the inter-row likelihood slightly.
+            val varianceX = (.20 + if (refined) .035 * (1 - duration) else 0.0) * personal.scaleX + .08 * abs(vx)
+            val varianceY = (.16 + if (refined) .035 * (1 - duration) else 0.0) * personal.scaleY + .08 * abs(vy)
             val cost = .8 * (x * x / varianceX + y * y / varianceY) + .2 * (dx * dx + dy * dy)
             key.spec.text(shift) to cost
         }.sortedWith(compareBy<Pair<String, Double>> { it.second }.thenBy { it.first }).toList()

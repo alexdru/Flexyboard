@@ -11,9 +11,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-private data class Probe(val language: InputLanguage, val kind: String, val previous: List<String>,
+internal data class Probe(val language: InputLanguage, val kind: String, val previous: List<String>,
                          val target: String, val override: String)
-private data class Trial(val slice: String, val query: WordQuery, val baseline: WordQuery, val target: String)
+internal data class Trial(val slice: String, val query: WordQuery, val baseline: WordQuery, val target: String)
 private val policies = linkedMapOf(
     "conservative" to CorrectionPolicy(.47, .24, .74, .48, .00030),
     "balanced" to CorrectionPolicy(),
@@ -27,12 +27,12 @@ private val profiles09D = linkedMapOf(
     "focused" to CorrectionProfile.FOCUSED,
 )
 private const val CALIBRATION_SHA = "18770259040f33e79e5dfb75adb408b42bf6077051a0f3080deb04008868839f"
-private const val EVALUATION_SHA = "87a06e2d5ebe6e360318d88877c7be58ee908ebffb75f1ca13dfdd1ee3e2664f"
+internal const val EVALUATION_SHA = "87a06e2d5ebe6e360318d88877c7be58ee908ebffb75f1ca13dfdd1ee3e2664f"
 
-private fun sha(file: File) = MessageDigest.getInstance("SHA-256").digest(file.readBytes())
+internal fun sha(file: File) = MessageDigest.getInstance("SHA-256").digest(file.readBytes())
     .joinToString("") { "%02x".format(it) }
 
-private fun probes(file: File, expected: String): List<Probe> {
+internal fun probes(file: File, expected: String): List<Probe> {
     check(sha(file) == expected) { "Unexpected evaluation fixture revision: ${file.path}" }
     return file.readLines().filter { it.isNotBlank() && !it.startsWith('#') }.map { line ->
         val (language, kind, history, target, literal) = line.split('|')
@@ -43,7 +43,7 @@ private fun probes(file: File, expected: String): List<Probe> {
 
 private data class Stroke(val down: Point, val up: Point = down, val millis: Long = 38)
 
-private fun samples(probe: Probe, number: Int): List<Trial> {
+internal fun samples(probe: Probe, number: Int): List<Trial> {
     if (probe.kind == "next") return emptyList()
     fun literal(raw: String, slice: String): Trial {
         val query = WordQuery(probe.language, raw, emptyList(), probe.previous)
@@ -173,7 +173,7 @@ private class Scores {
         "preserved=$preserved/$correctRaw falseAuto=$falseAuto/$total auto=$auto budget=$exhausted"
 }
 
-private fun File.pack(language: InputLanguage, prior: String): LanguagePack =
+internal fun File.pack(language: InputLanguage, prior: String): LanguagePack =
     LanguagePack.open(resolve("${labels.getValue(language)}-$prior.flm").toPath())
 
 private fun calibrate(root: File) {
@@ -217,7 +217,7 @@ private fun calibrate09D(root: File) {
     println("09D selected EN=${choices[0]} RU=${choices[1]}")
 }
 
-private fun replayRaw(model: IndexedLanguageModel, trial: Trial, result: CorrectionResult): Boolean {
+internal fun replayRaw(model: IndexedLanguageModel, trial: Trial, result: CorrectionResult): Boolean {
     val simulator = EditorSimulator()
     val replayModel = object : LanguageModel by model {
         override fun boundary(query: WordQuery) = WordCandidates(result.ranked.map(RankedCorrection::spelling),
@@ -603,9 +603,10 @@ private fun evaluate09D(root: File) {
 }
 
 fun main(args: Array<String>) {
-    require(args.size == 2) { "Use calibrate|evaluate|calibrate-09d|evaluate-09d and the absolute pack directory" }
+    require(args.size == 2) { "Pass an experiment command and the absolute pack directory. See docs/BUILDING.md." }
     val root = Path.of(args[1]).toAbsolutePath().toFile()
     when (args[0]) {
+        "diagnose-09d", "calibrate-09d1", "evaluate-09d1" -> run09D1(args[0], root)
         "calibrate" -> calibrate(root)
         "calibrate-09d" -> calibrate09D(root)
         "evaluate-09d" -> evaluate09D(root)

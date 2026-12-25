@@ -6,7 +6,7 @@ internal data class SpatialAdjustment(val x: Double = 0.0, val y: Double = 0.0,
                                       val scaleX: Double = 1.0, val scaleY: Double = 1.0)
 
 /** Optional in-memory calibration for the standard letter layouts. Never changes the DOWN hit. */
-class PersonalSpatialModel : SpatialModel {
+class PersonalSpatialModel(private val base: TrajectorySpatialModel = TrajectorySpatialModel()) : SpatialModel {
     private data class Bucket(val language: InputLanguage, val row: Int, val shortTap: Boolean)
     private class Stats {
         var count = 0
@@ -36,7 +36,6 @@ class PersonalSpatialModel : SpatialModel {
     }
 
     private val buckets = mutableMapOf<Bucket, Stats>()
-    private val base = TrajectorySpatialModel()
 
     fun reset(language: InputLanguage? = null) {
         buckets.keys.removeAll { language == null || it.language == language }

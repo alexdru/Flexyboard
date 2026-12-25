@@ -39,6 +39,16 @@ sh prototype/verify.sh evaluate-09d "$packs"
 
 The comparison preserves the 09C calibration and results. The 09D calibration selects a profile per language and records the inputs in `calibrated-09d.txt`. Evaluation verifies the calibration fixture and pack digests and reports the 09C baseline, 09D with the selected profile, 09D with learned usage, a separate biased-touch experiment and host timings. Personal dictionary fixtures use synthetic input and temporary files.
 
+Run the 09D.1 experiment on the same FLM1 packs with the new synthetic splits.
+
+```sh
+sh prototype/verify.sh diagnose-09d "$packs"
+sh prototype/verify.sh calibrate-09d1 "$packs"
+sh prototype/verify.sh evaluate-09d1 "$packs"
+```
+
+Diagnosis replays the historical 09D errors. Calibration only reads [the training split](../prototype/data/correction-09d1-calibration.tsv). It records the selected profiles and exact pack digests in `calibrated-09d1.txt`. Evaluation checks the digests and uses the separately hashed [evaluation split](../prototype/data/correction-09d1-evaluation.tsv). The four comparisons share the same trials and deadlines. The 09A row uses the early spatial scoring on the common FLM1 lexicon, as in the 09C comparison. The runner reports wrong repairs, false replacement of correct forms, abstention, original-form recovery, search limits, and host latency and allocations. Models are measured after loading the pack.
+
 The experimental packs use full ESDB and Goudron lexicons within the engine's token rules. Each pack gets frequency and context data from a separately identified source. The main context experiment uses OPUS Tatoeba EN/RU v2026-07-08. The Google Books 20200217 comparison uses 4 MiB from one compressed shard per language and n-gram order. Those slices have narrow lexical coverage. The wordfreq comparison changes the unigram prior while retaining the Tatoeba context tables. [Google Books data and terms](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) · [OPUS Tatoeba](https://opus.nlpl.eu/datasets/Tatoeba) · [wordfreq data license](https://pypi.org/project/wordfreq/3.1.1/#license)
 
 Research packs and corpus fixtures generated from these sources stay local. Redistribution of derived files requires review of the applicable source notices, attribution and ShareAlike or source availability obligations for the exact contents.

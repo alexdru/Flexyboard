@@ -30,7 +30,7 @@ else
     runtime="$out/check.jar:$std"
 fi
 case "${1:-}" in
-calibrate|evaluate|calibrate-09d|evaluate-09d)
+calibrate|evaluate|calibrate-09d|evaluate-09d|diagnose-09d|calibrate-09d1|evaluate-09d1)
     java -Xms64m -Xmx768m -cp "$runtime" flexyboard.engine.ModelExperimentKt "$@"
     exit
     ;;

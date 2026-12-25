@@ -57,6 +57,61 @@ private fun wrapPack(body: ByteArray): ByteArray {
     return bytes.toByteArray()
 }
 
+private fun correction09D1Checks() {
+    val en = InputLanguage.EN
+    val words = listOf("later", "latter", "letter", "letters", "travel", "travels", "unrecognizable",
+        "unrecognizably", "write", "written")
+    val counts = mapOf(listOf("write") to 1000, listOf("letter") to 90, listOf("write", "letter") to 85,
+        listOf("later") to 100, listOf("unrecognizable") to 10)
+    val pack = LanguagePack.decode(fixturePack(en.tag, words, counts))
+    fun with(profile: CorrectionProfile, budget: CorrectionBudget = CorrectionBudget()) =
+        IndexedLanguageModel(listOf(pack), budget = budget, profiles = mapOf(en to profile), nanoTime = { 0L })
+    fun query(raw: String) = WordQuery(en, raw, emptyList(), listOf("write"))
+
+    val unbanded = with(CorrectionProfile.FOCUSED)
+    val banded = with(CorrectionProfile.BANDED)
+    val refined = with(CorrectionProfile.COMPACT)
+    val corpus = words.flatMap { word -> word.indices.flatMap { index ->
+        listOf(word.removeRange(index, index + 1), word.substring(0, index) + word[index] + word.substring(index),
+            word.take(index) + "x" + word.drop(index + 1)) + listOfNotNull(
+            word.takeIf { index < it.lastIndex }?.let {
+                it.take(index) + it[index + 1] + it[index] + it.drop(index + 2)
+            },
+        )
+    } }
+    for (raw in corpus) {
+        val slow = unbanded.rank(query(raw))
+        val fast = banded.rank(query(raw))
+        check(fast.ranked == slow.ranked && fast.automatic == slow.automatic)
+    }
+
+    check(editShape("latter", "letter") == EditShape.SUBSTITUTION)
+    check(editShape("trvael", "travel") == EditShape.SWAP)
+    check(editShape("leter", "letter") == EditShape.REPEAT)
+    check(editShape("trvel", "travel") == EditShape.MISSING)
+    check(editShape("travxel", "travel") == EditShape.EXTRA)
+    check(editShape("letex", "letter") == EditShape.COMPOUND)
+    check(refined.rank(query("leter")).ranked.first().editCost == .53)
+    check(refined.rank(query("leter")).automatic == "letter")
+    check(refined.rank(query("Leter")).automatic == null)
+    check(refined.rank(query("later")).automatic == null)
+    check(refined.rank(query("leтer")).automatic == null)
+    val stopped = with(CorrectionProfile.COMPACT, CorrectionBudget(maxNodes = 1)).rank(query("leter"))
+    check(stopped.automatic == null && stopped.budgetExhausted && stopped.visited <= 1)
+
+    val personal = PersonalLearningDictionary()
+    check(personal.remember(en, "leter") == DictionaryWrite.ADDED)
+    check(refined.boundary(query("leter"), personal).automatic == null)
+    val geometry = KeyboardGeometry(StandardLayouts.forLanguage(en), KeyboardPage.LETTERS, KeyboardSize(472, 192))
+    val h = geometry.keys.single { it.spec.id == "h" }.bounds
+    val tap = TouchSample(Point(h.right - .2, h.center.y), Point(h.right + 3.0, h.center.y - 5), 24)
+    val fixed = checkNotNull(TrajectorySpatialModel().observe(geometry, tap, ShiftState.OFF))
+    val modern = checkNotNull(TrajectorySpatialModel(refined = true).observe(geometry, tap, ShiftState.OFF))
+    check(modern.raw == fixed.raw && modern.touch == fixed.touch && modern.weights != fixed.weights)
+    check(kotlin.math.abs(modern.weights.values.sum() - 1.0) < .000001)
+    check(!EngineSettings().spatialAdaptation)
+}
+
 fun main() {
     val words = listOf("are", "café", "cat", "cut", "cats", "friend", "good", "hello", "home", "i",
         "morning", "see", "soon", "you", "𐐨")
@@ -161,5 +216,6 @@ fun main() {
     val observed = checkNotNull(TrajectorySpatialModel().observe(geometry, sample, ShiftState.OFF))
     check(observed.raw == "h" && observed.touch == sample && "j" in observed.weights)
     check(kotlin.math.abs(observed.weights.values.sum() - 1.0) < .000001)
+    correction09D1Checks()
     println("Language packs, trie ranges, Unicode, budgets, context backoff and personal layer passed")
 }
