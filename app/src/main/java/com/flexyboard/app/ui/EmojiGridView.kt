@@ -61,8 +61,10 @@ internal class EmojiGridView(
     }
 
     fun show(values: List<EmojiEntry>, scrollToTop: Boolean) {
-        entries = values
-        rows.notifyDataSetChanged()
+        if (entries != values) {
+            entries = values
+            rows.notifyDataSetChanged()
+        }
         if (scrollToTop) setSelection(0)
     }
 

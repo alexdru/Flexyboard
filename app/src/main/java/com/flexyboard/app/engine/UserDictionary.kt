@@ -35,6 +35,7 @@ private val WORD_JOINERS = setOf('-'.code, '\''.code, '’'.code, '‐'.code)
 /** Mutations are applied to the latest locked disk state of one language. */
 class UserDictionary internal constructor(
     private val read: () -> Map<String, WordOrigin>,
+    private val clearAll: (() -> Unit)? = null,
     private val update: ((MutableMap<String, WordOrigin>) -> Unit) -> Unit
 ) {
     fun entries(): Map<String, WordOrigin> = read()
@@ -61,7 +62,18 @@ class UserDictionary internal constructor(
 
     fun remove(words: Set<String>) = update { it.keys.removeAll(words) }
 
-    fun clear() = update { it.clear() }
+    fun clear() = clearAll?.invoke() ?: update { it.clear() }
+
+    fun importManual(words: Set<String>): DictionaryResult {
+        if (words.any { !validDictionaryWord(it) }) return DictionaryResult.INVALID
+        var result = DictionaryResult.SAVED
+        update { entries ->
+            val added = words - entries.keys
+            if (added.size > MAX_DICTIONARY_WORDS - entries.size) result = DictionaryResult.FULL
+            else added.forEach { entries[it] = WordOrigin.MANUAL }
+        }
+        return result
+    }
 
     internal fun changed(
         kind: Int,

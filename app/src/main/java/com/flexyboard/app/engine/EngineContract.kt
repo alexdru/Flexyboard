@@ -29,18 +29,20 @@ data class FieldPolicy(val textType: Int = 0, val correction: Int = 1, val actio
     val autoCorrecting: Boolean = true, val numberMode: Boolean = false,
     val variation: Int = 0, val privateField: Boolean = false,
     val showCandidates: Boolean = !privateField && textType !in setOf(1, 4, 7))
-data class Candidate(val text: String, val type: Int = -1, val nativeIndex: Int = -1)
+data class Candidate(val text: String, val type: Int = -1, val nativeIndex: Int = -1, val frameId: Long = -1)
 enum class CandidateChannel { CURRENT_WORD, NEXT_WORD }
 interface EngineEvents {
     fun layoutChanged()
     fun suggestions(words: List<String>, selected: Int, type: Int)
     fun selected(index: Int)
     fun predictions(channel: CandidateChannel, words: List<Candidate>)
+    fun combinedCandidates(words: List<Candidate>) = predictions(CandidateChannel.CURRENT_WORD, words)
     fun languageRequested(forward: Boolean)
     fun deleteKey()
     fun editorContextUnavailable() {}
 }
 interface EngineDriver : AutoCloseable {
+    val touchVersion: Any? get() = null
     fun geometry(width: Float, height: Float)
     fun configure(policy: FieldPolicy, options: NativeTypingOptions)
     fun start()

@@ -23,6 +23,8 @@ import java.io.File
  * Records only the debug fixture editor. No global input logging or native hooks.
  */
 class ComparisonInstrumentation : AndroidJUnitRunner() {
+    private val ownIme get() = android.content.ComponentName(targetContext,
+        com.flexyboard.app.ime.KeyboardService::class.java).flattenToShortString()
     private lateinit var args: Bundle
     private var comparisonRun = false
     private lateinit var activity: ComparisonActivity
@@ -121,7 +123,7 @@ class ComparisonInstrumentation : AndroidJUnitRunner() {
             activity = startActivitySync(Intent(targetContext, ComparisonActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as ComparisonActivity
             args.getString("ime")?.let { requested ->
-                check(requested in listOf("com.flexyboard.app/.ime.KeyboardService",
+                check(requested in listOf(ownIme,
                     "com.syntellia.fleksy.keyboard/.Fleksy"))
                 uiAutomation.executeShellCommand("ime set $requested").use { descriptor ->
                     java.io.FileInputStream(descriptor.fileDescriptor).use { it.readBytes() }
@@ -130,7 +132,7 @@ class ComparisonInstrumentation : AndroidJUnitRunner() {
             }
             val ime = Settings.Secure.getString(targetContext.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
             original = ime.startsWith("com.syntellia.fleksy.keyboard/")
-            check(original || ime.startsWith("com.flexyboard.app/")) { "Unexpected IME: $ime" }
+            check(original || ime.startsWith(targetContext.packageName + "/")) { "Unexpected IME: $ime" }
             val runName = args.getString("run", if (original) "original" else "flexyboard")
             check(runName.matches(Regex("[a-zA-Z0-9-]+")))
             output = File(targetContext.getExternalFilesDir(null), "comparison/$runName").apply { mkdirs() }
@@ -406,7 +408,7 @@ class ComparisonInstrumentation : AndroidJUnitRunner() {
         SystemClock.sleep(150)
     }
     private fun readImeDump(): String =
-        uiAutomation.executeShellCommand("dumpsys activity service com.flexyboard.app/.ime.KeyboardService").use { descriptor ->
+        uiAutomation.executeShellCommand("dumpsys activity service $ownIme").use { descriptor ->
             java.io.FileInputStream(descriptor.fileDescriptor).bufferedReader().use { it.readText() }
         }
     private fun checkpoint(name: String) {

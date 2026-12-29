@@ -13,6 +13,7 @@ class PersonalDictionaryStore(context: Context, private val isolatedDirectory: F
 
     fun forLanguage(tag: String): UserDictionary {
         Languages.get(tag)
+        if (isolatedDirectory == null) variantDictionary(app, tag)?.let { return it }
         val directory = isolatedDirectory ?: app.filesDir
         val file = AtomicFile(File(directory, "personal-words-$tag.tsv"))
         val lock = File(directory, "personal-words-$tag.lock")

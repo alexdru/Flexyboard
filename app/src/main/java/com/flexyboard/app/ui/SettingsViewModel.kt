@@ -69,7 +69,7 @@ internal data class SettingsUiState(
 
 internal enum class InputToggle {
     AUTOCORRECTION, BACKSPACE_UNDO, DOUBLE_SPACE, REPEATED_PUNCTUATION, SPACE_LANGUAGE, SPACE_TYPING, DRAG_HOLD,
-    WORD_LEARNING, MANUAL_WORD_ADDS
+    WORD_LEARNING, MANUAL_WORD_ADDS, SAFER_CORRECTION
 }
 
 internal sealed interface SettingsEdit {
@@ -98,6 +98,7 @@ internal sealed interface SettingsEdit {
             InputToggle.DRAG_HOLD -> current.copy(dragHold = enabled)
             InputToggle.WORD_LEARNING -> current.copy(wordLearning = enabled)
             InputToggle.MANUAL_WORD_ADDS -> current.copy(manualWordAdds = enabled)
+            InputToggle.SAFER_CORRECTION -> current.copy(saferCorrection = enabled)
         }
     }
 
@@ -190,7 +191,7 @@ internal class SettingsRepository(context: Context) {
         LocalResources(
             english = check("en-US"),
             russian = check("ru-RU"),
-            runtimeSupported = Build.SUPPORTED_64_BIT_ABIS.contains("arm64-v8a") &&
+            runtimeSupported = com.flexyboard.app.BuildConfig.KOTLIN_ENGINE || Build.SUPPORTED_64_BIT_ABIS.contains("arm64-v8a") &&
                 Os.sysconf(OsConstants._SC_PAGESIZE) == 4096L
         )
     }

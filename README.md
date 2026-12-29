@@ -12,7 +12,7 @@ Flexyboard — мой личный проект. Я хочу создать уд
 
 > **Status: MVP / Active Development**
 >
-> Я начал пользоваться Flexyboard на своём OnePlus 12 с ColorOS 17 и проверяю её в повседневной переписке. На телефоне работает приватная сборка. В публичном наборе исходников можно отдельно запустить прототип на Kotlin/JVM. Собрать из него клавиатуру для Android пока нельзя.
+> На смартфоне я использую приватную сборку MVP. Для сравнительной проверки есть отдельная экспериментальная Android IME на Kotlin. Из публичных исходников она собирается с небольшими синтетическими словарями EN/RU.
 
 ## Почему появился Flexyboard
 
@@ -91,7 +91,7 @@ Kotlin, Android SDK, InputMethodService и Canvas для клавиатуры, J
 
 ## Планы
 
-Android-возможности относятся к локальному MVP. Независимое JVM-ядро проверяется в симуляторе.
+Список готовых возможностей описывает локальный MVP. Экспериментальная Kotlin IME проходит отдельную сравнительную приёмку.
 
 - [x] Android-приложение с настройками Material 3 Expressive и оформлением клавиатуры
 - [x] Набор и редактирование жестами, единая панель расширений
@@ -117,7 +117,7 @@ sh prototype/verify.sh
 
 Проверка собирает временную копию без Android SDK и загрузки данных, затем выполняет 33 сценария спецификации и тесты языкового индекса. Аргумент `bench` добавляет измерения исходного эксперимента на 50 словах для каждого языка. Для полноразмерных EN/RU словарей есть отдельный локальный конвейер. [Спецификация движка](docs/INPUT_ENGINE_SPEC.md) · [Сборка и языковой эксперимент](docs/BUILDING.md)
 
-В [app/](app/) собрана для ознакомления часть Android-кода. Для локальной клавиатуры пока нужны закрытый движок Fleksy, его привязки и языковые пакеты. Они остаются локально и не загружаются автоматически. В чистом clone `./gradlew check` проверяет JVM-прототип. Полная Android-сборка станет возможна после миграции.
+Из публичного набора можно собрать экспериментальный APK командой `./gradlew --offline -PkotlinEngineOnly :app:verifyKotlinDebugArtifact`. Пакет `com.flexyboard.app.kotlin` устанавливается рядом с основным `com.flexyboard.app`. Для локального сравнения доступны полноразмерные FLM1. [Требования, команды сборки и языковые ресурсы](docs/BUILDING.md#experimental-android-ime)
 
 ## Участие в разработке
 
@@ -149,7 +149,7 @@ Flexyboard is my personal project to build a comfortable, independent Android ke
 
 > **Status: MVP / Active Development**
 >
-> I've started using Flexyboard on my OnePlus 12 running ColorOS 17 and testing it in everyday conversations. My phone runs a private build. This repository lets you run a standalone Kotlin/JVM prototype. It can't yet build an Android keyboard.
+> My smartphone uses the private MVP build. A separate experimental Android IME with the Kotlin engine is available for comparison. The public sources build it with small synthetic EN/RU dictionaries.
 
 ## Why Flexyboard exists
 
@@ -228,7 +228,7 @@ The local build targets ARM64 with minSdk 31, targetSdk 37 and compileSdk 37.2. 
 
 ## Roadmap
 
-Completed Android features refer to the private MVP. The prototype is tested separately.
+The completed Android features describe the private MVP. The experimental Kotlin IME has its own acceptance tests.
 
 - [x] Modern Android app with Material 3 Expressive settings and customizable keyboard appearance
 - [x] Gesture-based typing and editing with a unified extension bar
@@ -254,7 +254,7 @@ sh prototype/verify.sh
 
 The script builds a temporary copy without the Android SDK or data downloads, then runs the 33 specification scenarios and language index checks. Add `bench` to measure the original experiment with 50 words per language. A separate local pipeline builds the full-size EN/RU lexicons and context models. [Input engine specification in Russian](docs/INPUT_ENGINE_SPEC.md) · [Build and language model experiments](docs/BUILDING.md)
 
-The [app/](app/) directory contains selected Android sources for review. The local keyboard still requires the proprietary Fleksy engine, bindings and language packs. The public snapshot excludes these components and never fetches them automatically. A complete Android build will follow the migration.
+Build the experimental APK from public sources with `./gradlew --offline -PkotlinEngineOnly :app:verifyKotlinDebugArtifact`. Its package, `com.flexyboard.app.kotlin`, installs alongside `com.flexyboard.app`. Full-size FLM1 models are available for local comparisons. [Build requirements and language resources](docs/BUILDING.md#experimental-android-ime)
 
 ## Contributing
 

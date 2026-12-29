@@ -6,6 +6,18 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
 }
+val hasBaseline = findProject(":engine:legacy") != null
+val fullModels = providers.gradleProperty("localFullModels").isPresent
+val kotlinAssets = layout.buildDirectory.dir("generated/kotlinEngine/assets")
+val prepareKotlinModels = tasks.register<Exec>("prepareKotlinModels") {
+    val generator = rootProject.file("prototype/android-models.py")
+    val source = rootProject.file(if (fullModels) "research/language-09c/packs" else "prototype/data")
+    inputs.file(generator)
+    inputs.dir(source)
+    inputs.property("fullModels", fullModels)
+    outputs.dir(kotlinAssets)
+    commandLine("python3", generator, source, kotlinAssets.get().asFile, if (fullModels) "full" else "fixtures")
+}
 android {
     namespace = "com.flexyboard.app"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
@@ -20,6 +32,8 @@ android {
         versionCode = 1
         versionName = "0.2.0-baseline"
         testInstrumentationRunner = "com.flexyboard.app.comparison.ComparisonInstrumentation"
+        manifestPlaceholders["flexyboardAppLabel"] = "@string/app_name"
+        buildConfigField("boolean", "KOTLIN_ENGINE", "false")
         ndk { abiFilters += "arm64-v8a" }
     }
     compileOptions {
@@ -29,13 +43,42 @@ android {
     buildTypes {
         debug { isMinifyEnabled = false }
         release { isMinifyEnabled = false }
+        create("kotlinDebug") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".kotlin"
+            versionNameSuffix = "-kotlin"
+            matchingFallbacks += "debug"
+            manifestPlaceholders["flexyboardAppLabel"] = "@string/kotlin_app_name"
+            buildConfigField("boolean", "KOTLIN_ENGINE", "true")
+        }
     }
+    testBuildType = if (providers.gradleProperty("testKotlinEngine").isPresent || !hasBaseline) "kotlinDebug" else "debug"
     sourceSets.getByName("androidTest").assets.directories.add("../research/comparison/fixtures")
+    //noinspection WrongGradleMethod
+    listOf("debug", "release").forEach { name ->
+        sourceSets.getByName(name).apply {
+            kotlin.directories.add("src/baseline/java")
+            assets.directories.add("src/baseline/assets")
+        }
+    }
+    sourceSets.getByName("kotlinDebug").apply {
+        manifest.srcFile("src/debug/AndroidManifest.xml")
+        kotlin.directories.addAll(listOf("../prototype/src", "src/debug/java"))
+        res.directories.add("src/debug/res")
+        assets.directories.add(kotlinAssets.get().asFile.absolutePath)
+    }
     packaging.jniLibs.keepDebugSymbols += "**/libFleksy.so"
     testOptions { unitTests.isReturnDefaultValues = true }
 }
+androidComponents.beforeVariants { variant ->
+    if (!hasBaseline && variant.buildType != "kotlinDebug") variant.enable = false
+}
+tasks.matching { it.name == "preKotlinDebugBuild" }.configureEach { dependsOn(prepareKotlinModels) }
 dependencies {
-    implementation(project(":engine:legacy"))
+    if (hasBaseline) {
+        "debugImplementation"(project(":engine:legacy"))
+        "releaseImplementation"(project(":engine:legacy"))
+    }
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)
     implementation(libs.core)
@@ -53,6 +96,8 @@ dependencies {
     implementation(libs.coroutines)
     debugImplementation(libs.compose.tooling)
     debugImplementation(libs.compose.test.manifest)
+    "kotlinDebugImplementation"(libs.compose.tooling)
+    "kotlinDebugImplementation"(libs.compose.test.manifest)
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.runner)
@@ -107,7 +152,8 @@ fun registerArtifactVerification(variant: String, apkName: String) {
                 check(digest(legacySources.file(path).asFile.readBytes()) == hash) { "Source input hash mismatch: $path" }
             }
             spelling.forEach { (entry, hash) ->
-                check(digest(layout.projectDirectory.file("src/main/$entry").asFile.readBytes()) == hash) {
+                val source = if (entry == "assets/spelling/ru.lex") "baseline" else "main"
+                check(digest(layout.projectDirectory.file("src/$source/$entry").asFile.readBytes()) == hash) {
                     "Spelling source hash mismatch: $entry"
                 }
             }
@@ -116,5 +162,46 @@ fun registerArtifactVerification(variant: String, apkName: String) {
     }
 }
 
-registerArtifactVerification("debug", "app-debug.apk")
-registerArtifactVerification("release", "app-release-unsigned.apk")
+if (hasBaseline) {
+    registerArtifactVerification("debug", "app-debug.apk")
+    registerArtifactVerification("release", "app-release-unsigned.apk")
+}
+
+tasks.register("verifyKotlinDebugArtifact") {
+    group = "verification"
+    dependsOn("assembleKotlinDebug")
+    doLast {
+        val apk = layout.buildDirectory.file("outputs/apk/kotlinDebug/app-kotlinDebug.apk").get().asFile
+        ZipFile(apk).use { zip ->
+            val entries = zip.entries().asSequence().filterNot { it.isDirectory }.toList()
+            check(entries.none { it.name.endsWith(".jet") || it.name.startsWith("assets/packs/") ||
+                it.name == "assets/spelling/ru.lex" })
+            check(entries.filter { it.name.startsWith("lib/") }.map { it.name } ==
+                listOf("lib/arm64-v8a/libandroidx.graphics.path.so"))
+            entries.filter { it.name.endsWith(".dex") }.forEach { entry ->
+                val dex = zip.getInputStream(entry).use { it.readBytes().toString(Charsets.ISO_8859_1) }
+                check(listOf("Lcom/syntellia/", "Lco/thingthing/fleksy/", "Lcom/flexyboard/app/engine/legacy/",
+                    "Lcom/flexyboard/app/editor/EditorComposer;", "Lcom/flexyboard/app/input/TouchClassifier;")
+                    .none { it in dex })
+            }
+            for (tag in listOf("en-US", "ru-RU")) {
+                val path = "flm/" + tag
+                val data = checkNotNull(zip.getEntry("assets/" + path + ".flm"))
+                val sha = checkNotNull(zip.getEntry("assets/" + path + ".sha256"))
+                val digest = MessageDigest.getInstance("SHA-256")
+                zip.getInputStream(data).use { stream ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        val read = stream.read(buffer)
+                        if (read < 0) break
+                        digest.update(buffer, 0, read)
+                    }
+                }
+                val actual = digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
+                check(zip.getInputStream(sha).bufferedReader().use { it.readLine() } == actual)
+                check(kotlinAssets.get().file(path + ".sha256").asFile.readText().trim() == actual)
+            }
+            logger.lifecycle("Verified both FLM1 assets and the absence of proprietary engine classes and resources")
+        }
+    }
+}

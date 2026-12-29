@@ -157,6 +157,14 @@ class SuggestionStrip(
         updateCandidates(replaceContext)
     }
 
+    fun combinedCandidates(words: List<Candidate>) {
+        corrections = emptyList()
+        suggestionType = CLEAR
+        candidates.clear()
+        candidates[CandidateChannel.CURRENT_WORD] = words
+        updateCandidates(resetScroll = true)
+    }
+
     fun clear() {
         corrections = emptyList()
         candidates.clear()

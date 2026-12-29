@@ -13,10 +13,8 @@ import com.flexyboard.app.diagnostics.InputDiagnostics
 import com.flexyboard.app.editor.EditorActionDispatcher
 import com.flexyboard.app.editor.EditorLease
 import com.flexyboard.app.editor.ExtensionAction
-import com.flexyboard.app.editor.EditorComposer
 import com.flexyboard.app.editor.InputConnectionPort
 import com.flexyboard.app.engine.*
-import com.flexyboard.app.engine.legacy.NativeEngineDriver
 import com.flexyboard.app.input.AndroidHapticOutput
 import com.flexyboard.app.input.FeedbackEvent
 import com.flexyboard.app.input.InputRouter
@@ -39,10 +37,9 @@ import com.flexyboard.app.ui.theme.isShortLandscape
 import com.flexyboard.app.ui.theme.keyboardPalette
 
 class KeyboardService : InputMethodService() {
-    private lateinit var registry: LanguageRegistry
     private val inputLanguage by lazy { InputLanguageAttribution(this) }
     private lateinit var session: EngineSession
-    private lateinit var composer: EditorComposer
+    private lateinit var platform: PlatformEngine
     private lateinit var port: InputConnectionPort
     private var policy = FieldPolicy()
     private var inputActive = false
@@ -64,7 +61,7 @@ class KeyboardService : InputMethodService() {
     private var pendingSensitivity: SwipeSensitivity? = null
     private var extensionSelection: Pair<Int, Int>? = null
     private val editorActions = EditorActionDispatcher(::editorLease, ::extensionField,
-        { extensionSelection }, ::synchronizeEditor, { composer.start != composer.end })
+        { extensionSelection }, ::synchronizeEditor, { platform.composing })
     private var savedTextPanel: SavedTextPanel? = null
     private val savedText: SavedTextIme by lazy {
         SavedTextIme(this, settingsScope, ::editorLease, ::extensionField, ::refreshSavedTextPanel, {
@@ -116,7 +113,6 @@ class KeyboardService : InputMethodService() {
         // Remove only abandoned private-session directories from an earlier IME process.
         cacheDir.listFiles()?.filter { it.isDirectory && it.name.startsWith("private-engine-") }
             ?.forEach { it.deleteRecursively() }
-        registry = LanguageRegistry(this)
         settingsStore = KeyboardSettingsStore(this)
         settings = settingsStore.load()
         languageTag = settings.active
@@ -147,7 +143,6 @@ class KeyboardService : InputMethodService() {
             { sendKeyChar('\n') },
             { java.util.Locale.forLanguageTag(session.language ?: languageTag) },
             { extensionSelection })
-        composer = EditorComposer(port)
         val events = object : EngineEvents {
             override fun layoutChanged() { panel?.keysChanged() }
             override fun suggestions(words: List<String>, selected: Int, type: Int) {
@@ -164,6 +159,11 @@ class KeyboardService : InputMethodService() {
                     if (InputDiagnostics.compatibilityEnabled) InputDiagnostics.shownSuggestions(words.map { it.text })
                 }
             }
+            override fun combinedCandidates(words: List<Candidate>) {
+                if (!policy.showCandidates) return
+                strip?.combinedCandidates(words)
+                if (InputDiagnostics.compatibilityEnabled) InputDiagnostics.shownSuggestions(words.map { it.text })
+            }
             override fun languageRequested(forward: Boolean) { changeLanguage(forward) }
             override fun deleteKey() { if (inputActive) port.key(KeyEvent.KEYCODE_DEL) }
             override fun editorContextUnavailable() {
@@ -171,12 +171,8 @@ class KeyboardService : InputMethodService() {
                 strip?.clear()
             }
         }
-        session = EngineSession(
-            { tag -> PreparedLanguage(Languages.get(tag), registry.prepare(tag), registry.stateDirectory(tag)) },
-            { resource, gate ->
-                NativeEngineDriver.create(this, resource, gate, composer, events, policy, settings.nativeOptions)
-            }
-        )
+        platform = PlatformEngine(this, port, { if (inputActive) currentInputConnection else null }, events)
+        session = platform.session
     }
     private fun guarded(action: () -> Unit): Boolean {
         val success = try { action(); true } catch (_: Exception) { false } catch (_: LinkageError) { false }
@@ -191,11 +187,7 @@ class KeyboardService : InputMethodService() {
 
     private fun updatePolicy(info: EditorInfo, refreshExtensions: Boolean = true) {
         policy = FieldPolicies.from(info, settings.autocorrection)
-        composer.allowComposing = policy.allowComposing
-        composer.autoCorrecting = policy.autoCorrecting
-        composer.numberMode = policy.numberMode
-        composer.fieldVariation = policy.variation
-        session.configure(policy, settings.nativeOptions)
+        platform.configure(info, policy, settings)
         if (InputDiagnostics.enabled || InputDiagnostics.compatibilityEnabled)
             InputDiagnostics.record("editor.policy", info.inputType, info.imeOptions, policy.textType, policy.correction,
                 if (policy.showCandidates) 1 else 0, if (!policy.privateField && settings.wordLearning) 1 else 0,
@@ -210,7 +202,7 @@ class KeyboardService : InputMethodService() {
         guarded { session.detachEditor() }
         inputActive = true
         strip?.clear()
-        composer.reset()
+        platform.reset()
         guarded {
             bindDiagnostics(attribute)
             loadEditorLanguage()
@@ -263,8 +255,11 @@ class KeyboardService : InputMethodService() {
         val trackpadHandler = android.os.Handler(mainLooper)
         val trackpad = TrackpadController(object : TrackpadEditor {
             override fun owner() = if (inputActive && viewActive) currentInputConnection else null
-            override fun bounds() = if (inputActive && viewActive) port.trackpadBounds() else null
-            override fun hasTextAfterCursor() = if (inputActive && viewActive) port.hasTextAfterCursor() else null
+            override fun bounds() = if (inputActive && viewActive && (!com.flexyboard.app.BuildConfig.KOTLIN_ENGINE || !policy.privateField))
+                port.trackpadBounds() else null
+            override fun hasTextAfterCursor() =
+                if (inputActive && viewActive && (!com.flexyboard.app.BuildConfig.KOTLIN_ENGINE || !policy.privateField))
+                    port.hasTextAfterCursor() else null
             override fun arrow(right: Boolean) {
                 if (inputActive && viewActive) {
                     val code = if (right) KeyEvent.KEYCODE_DPAD_RIGHT else KeyEvent.KEYCODE_DPAD_LEFT
@@ -632,15 +627,7 @@ class KeyboardService : InputMethodService() {
 
     private fun synchronizeEditor() {
         strip?.clear()
-        composer.reset()
-        guarded {
-            val snapshot = port.snapshot()
-            extensionSelection = snapshot?.let { it.selectionStart to it.selectionEnd }
-            session.withDriver {
-                if (snapshot == null) it.loseEditorContext()
-                else it.selection(snapshot.selectionStart, snapshot.selectionEnd)
-            }
-        }
+        guarded { platform.synchronize { extensionSelection = it } }
     }
     private fun languageButtonText() = if (settings.enabled.size > 1) {
         if (languageTag == "ru-RU") "RU → EN" else "EN → RU"
@@ -663,7 +650,7 @@ class KeyboardService : InputMethodService() {
         settings = settings.copy(enabled = saved.enabled, active = saved.active)
         strip?.clear()
         panel?.configure(settings)
-        composer.reset()
+        platform.reset()
         updatePolicy(currentInputEditorInfo ?: EditorInfo(), refreshExtensions = false)
         session.geometry(width, height)
         if (inputActive && viewActive) session.start()
@@ -681,11 +668,7 @@ class KeyboardService : InputMethodService() {
         extensionSelection = if (info.initialSelStart >= 0 && info.initialSelEnd >= 0)
             info.initialSelStart to info.initialSelEnd else null
         guarded {
-            if (maxOf(info.initialSelStart, info.initialSelEnd) > com.flexyboard.app.editor.MAX_SNAPSHOT_UTF16) {
-                session.withDriver { it.loseEditorContext() }
-            }
-            if (session.withDriver { it.prepareEditorContext() } == true) composer.resetRegion()
-            else composer.reset()
+            platform.prepareView(info)
             bindDiagnostics(info)
             loadEditorLanguage()
             updateAppearance()
@@ -750,12 +733,7 @@ class KeyboardService : InputMethodService() {
             InputDiagnostics.record("editor.selection", oldSelStart, oldSelEnd, newSelStart, newSelEnd,
                 candidatesStart, candidatesEnd, session.generation)
         guarded {
-            session.withDriver {
-                it.selection(newSelStart, newSelEnd)
-                if (it.editorContextAvailable && oldSelStart == newSelStart &&
-                    oldSelEnd == newSelEnd && newSelStart == newSelEnd &&
-                    (candidatesStart != composer.start || candidatesEnd != composer.end)) composer.restoreRegion()
-            }
+            platform.selection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
         }
     }
     override fun onComputeInsets(outInsets: Insets) {
@@ -784,7 +762,7 @@ class KeyboardService : InputMethodService() {
         viewActive = false
         resetAccessibilityOwner()
         guarded { if (policy.privateField) session.detachEditor() else session.finish() }
-        composer.reset()
+        platform.reset()
         strip?.clear()
         super.onFinishInputView(finishingInput)
     }
@@ -794,13 +772,13 @@ class KeyboardService : InputMethodService() {
         inputActive = false; viewActive = false
         resetAccessibilityOwner()
         guarded { session.detachEditor() }
-        composer.reset(); strip?.clear()
+        platform.reset(); strip?.clear()
         super.onFinishInput()
     }
     override fun onDestroy() {
         panel?.cancelInput()
         savedText.stop()
-        if (::session.isInitialized) session.close()
+        if (::platform.isInitialized) platform.close()
         closeExtensionMenu()
         writes.close()
         settingsScope.cancel()

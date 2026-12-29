@@ -4,6 +4,8 @@ import com.flexyboard.app.engine.KeyShape
 import com.flexyboard.app.engine.Point
 import com.flexyboard.app.engine.PressPosition
 
+internal val SHIFT_KEY_TYPES = setOf(2, 22, 23)
+
 enum class GestureType { DOWN, TAP, DRAG, HOLD, LONG_HOLD, REPEAT, LEFT, RIGHT, DOWN_SWIPE, UP_SWIPE, DOUBLE_TAP, MOVE, UP, DRAG_HOLD }
 enum class TouchAction { DOWN, MOVE, UP, CANCEL, OTHER }
 data class TouchFrame(val action: TouchAction, val pointer: Int, val point: Point, val eventTime: Long, val downTime: Long)

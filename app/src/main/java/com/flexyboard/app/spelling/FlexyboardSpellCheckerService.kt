@@ -13,7 +13,7 @@ class FlexyboardSpellCheckerService : SpellCheckerService() {
     private val lexicons = SpellingLanguage.entries.associateWith { language ->
         lazy {
             try {
-                assets.open("spelling/${language.tag}.lex").use(SpellingLexicon::read)
+                loadSpellingVocabulary(assets, language)
             } catch (_: IOException) {
                 null
             }

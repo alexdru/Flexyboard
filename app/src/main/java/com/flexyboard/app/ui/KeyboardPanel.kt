@@ -337,7 +337,7 @@ class KeyboardPanel(context: Context, private val router: InputRouter,
             val bounds = android.graphics.Rect()
             RectF(key.x - key.width / 2, key.y - key.height / 2,
                 key.x + key.width / 2, key.y + key.height / 2).roundOut(bounds)
-            val shift = key.type in com.flexyboard.app.input.TouchClassifier.SHIFT_TYPES
+            val shift = key.type in com.flexyboard.app.input.SHIFT_KEY_TYPES
             val state = if (shift) when (caps) {
                 1 -> label(R.string.access_shift_on, R.string.access_shift_on_ru)
                 2 -> label(R.string.access_caps_lock, R.string.access_caps_lock_ru)

@@ -56,7 +56,8 @@ data class KeyboardSettings(
     val legacyAppLanguage: AppLanguage = AppLanguage.SYSTEM,
     val extensions: ExtensionSettings? = null,
     val wordLearning: Boolean = true,
-    val manualWordAdds: Boolean = true
+    val manualWordAdds: Boolean = true,
+    val saferCorrection: Boolean = true
 ) {
     val extensionBar get() = extensions ?: ExtensionSettings.fromToolbar(appearance.toolbar)
 
@@ -171,7 +172,8 @@ internal fun decodeKeyboardSettings(json: JSONObject, legacyLanguage: String): K
         legacyAppLanguage = AppLanguage.fromTag(json.opt("legacyAppLanguage") as? String),
         extensions = json.optJSONObject("extensions")?.let(::decodeExtensions),
         wordLearning = json.optBoolean("wordLearning", defaults.wordLearning),
-        manualWordAdds = json.optBoolean("manualWordAdds", defaults.manualWordAdds)
+        manualWordAdds = json.optBoolean("manualWordAdds", defaults.manualWordAdds),
+        saferCorrection = json.optBoolean("saferCorrection", defaults.saferCorrection)
     ).normalized()
 }
 
@@ -187,3 +189,4 @@ internal fun encodeKeyboardSettings(state: KeyboardSettings): JSONObject =
         .put("legacyAppLanguage", state.legacyAppLanguage.tag.takeIf(String::isNotEmpty))
         .put("extensions", state.extensions?.encode())
         .put("wordLearning", state.wordLearning).put("manualWordAdds", state.manualWordAdds)
+        .put("saferCorrection", state.saferCorrection)

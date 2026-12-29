@@ -98,7 +98,8 @@ internal fun LanguageSettings(
             SettingGroup {
                 SettingSwitch(catalogLanguageName(language.tag), language.tag in settings.enabled,
                     { edit(SettingsEdit.Language(language.tag, it)) },
-                    stringResource(R.string.language_resource_metadata, language.nativeName, language.layout,
+                    if (com.flexyboard.app.BuildConfig.KOTLIN_ENGINE) language.layout + " · FLM1"
+                    else stringResource(R.string.language_resource_metadata, language.nativeName, language.layout,
                         language.packVersion, NumberFormat.getNumberInstance().format(language.size)))
                 val statusText = stringResource(when (status) {
                     PackStatus.CHECKING -> R.string.resource_checking
@@ -108,7 +109,7 @@ internal fun LanguageSettings(
                 ListItem(
                     supportingContent = { BodyNote(statusText) },
                     trailingContent = {
-                        TextButton(enabled = !processing, onClick = {
+                        if (!com.flexyboard.app.BuildConfig.KOTLIN_ENGINE) TextButton(enabled = !processing, onClick = {
                             importTag = language.tag
                             importer.launch(arrayOf("*/*"))
                         }) { Text(stringResource(R.string.pack_restore_from_file)) }

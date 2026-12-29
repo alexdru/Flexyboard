@@ -11,11 +11,11 @@
 /app/src/main/res/font*/vendor_*
 
 # Semantic ports pending independent implementation or provenance confirmation.
-/app/src/main/java/com/flexyboard/app/editor/EditorComposer.kt
-/app/src/main/java/com/flexyboard/app/input/TouchClassifier.kt
+**/com/flexyboard/app/editor/EditorComposer.kt
+**/com/flexyboard/app/input/TouchClassifier.kt
 
 # Pending source distribution review (see THIRD_PARTY_NOTICES.md).
-/app/src/main/assets/spelling/ru.lex
+**/assets/spelling/ru.lex
 
 # Only comparison tools and synthetic inputs belong in Git. Keep raw research local.
 /research/*
@@ -107,6 +107,7 @@
 *.klm
 *.fst
 *.lm
+*.flm
 jadx/
 smali*/
 ghidra/

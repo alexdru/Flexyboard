@@ -92,6 +92,7 @@ class InputEngine(
     var frame: CandidateFrame? = null
         private set
     val shift get() = state.shift
+    val selectedCandidate get() = state.word?.text
     val version: InputVersion?
         get() = snapshot?.let { InputVersion(it.owner, it.revision, session, geometryGeneration, languageGeneration) }
 
@@ -302,7 +303,7 @@ class InputEngine(
 
     private fun composing(word: Word) = word.range.takeIf { policy.compose && !word.accepted }
 
-    private fun canDecode() = policy.correct || policy.manual || policy.show
+    private fun canDecode() = model.isReady(language) && (policy.correct || policy.manual || policy.show)
 
     private fun personalLexicon() = (dictionary as? PersonalLexicon)
         ?.takeIf { policy.personal && (settings.manualRemember || settings.learningSignals) }
@@ -446,7 +447,7 @@ class InputEngine(
                 listOfNotNull(observation?.let { WordTouch(continuing?.raw?.length ?: 0, it) }),
             touchGeneration = continuing?.touchGeneration ?: geometryGeneration)
         val confirmation = old?.takeIf {
-            policy.personal && (settings.learningSignals || spatialLearning()) &&
+            model.isReady(language) && policy.personal && (settings.learningSignals || spatialLearning()) &&
                 range.length == 0 && range.start == it.whole.end &&
                 it.suffix == " " && personalWord(it.text) && hasWordStart(it) &&
                 (it.accepted || it.index == 0)
@@ -584,7 +585,7 @@ class InputEngine(
             state.copy(word = selected, next = true), composing(selected))
     }
 
-    private fun mayRemember(raw: String) = policy.personal && settings.manualRemember && isWord(raw) &&
+    private fun mayRemember(raw: String) = model.isReady(language) && policy.personal && settings.manualRemember && isWord(raw) &&
         personalKey(raw) != null && !model.lexicon.contains(language, raw) && !dictionary.contains(language, raw)
 
     private fun remember(explicit: Boolean): EngineResult {
@@ -800,6 +801,23 @@ class InputEngine(
         val key = geometry.keys.firstOrNull { it.spec.id == id } ?: return EngineResult()
         pointer = null
         return activate(key.spec, timeMs, null)
+    }
+
+    fun tap(version: InputVersion, sample: TouchSample, timeMs: Long): EngineResult {
+        if (!current(version)) return EngineResult()
+        val key = geometry.hit(sample.down) ?: return EngineResult()
+        pointer = null
+        return activate(key.spec, timeMs, sample)
+    }
+
+    fun setShift(version: InputVersion, shift: ShiftState): Boolean {
+        if (!current(version) || geometry.page != KeyboardPage.LETTERS || state.shift == shift) return false
+        lastShiftTime = null
+        state = revokeRemember(state).copy(shift = shift)
+        geometryGeneration++
+        pointer = null
+        publish()
+        return true
     }
 
     private fun activate(key: KeySpec, timeMs: Long, sample: TouchSample?): EngineResult {

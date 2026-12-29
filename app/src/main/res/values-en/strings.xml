@@ -32,4 +32,7 @@
     <string name="input_settings_apply">Saved settings apply the next time the keyboard opens. Try them in the test field.</string>
     <string name="reset_input_settings">Reset</string>
     <string name="input_settings_error">Unable to save settings.</string>
+    <string name="safer_correction">Experimental SAFER correction profile</string>
+    <string name="dictionary_export">Export manually added words</string>
+    <string name="dictionary_import">Import words</string>
 </resources>

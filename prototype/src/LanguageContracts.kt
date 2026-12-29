@@ -21,6 +21,7 @@ data class WordTouch(val offset: Int, val observation: SpatialObservation)
 data class WordCandidates(val alternatives: List<String>, val automatic: String? = null)
 
 interface LanguageModel {
+    fun isReady(language: InputLanguage): Boolean = true
     val lexicon: StaticLexicon
     fun boundary(query: WordQuery): WordCandidates
     fun next(language: InputLanguage, previous: List<String>, limit: Int): List<String>

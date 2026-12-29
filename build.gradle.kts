@@ -7,6 +7,6 @@ tasks.register<Exec>("check") {
 tasks.addRule("Explain unavailable Android builds") {
     if (findProject(":app") == null &&
         (startsWith("assemble") || startsWith("install") || startsWith("bundle"))) {
-        throw GradleException("Android build requires the local legacy materials. Run ./gradlew check for the JVM prototype. See docs/BUILDING.md.")
+        throw GradleException("Pass -PkotlinEngineOnly for Android builds from public sources. See docs/BUILDING.md.")
     }
 }

@@ -11,9 +11,21 @@ The first command copies only the standalone inputs into an empty temporary dire
 
 From the same root, `./gradlew --offline --no-daemon check` runs the JVM checks. Cache the Gradle distribution pinned in the wrapper before running offline.
 
-A clean clone runs the JVM checks. It includes the Android host, Kotlin adapter, build scripts, tests, comparison tools and synthetic scenarios. The recovered Java bindings, native libraries, vendor packs, Russian spelling index and two implementations under provenance review (EditorComposer and TouchClassifier) stay local. The Android app and resource probe therefore require additional local files. Comparison scripts can also require private reference runs. Keep device reports, traces and extracted materials out of Git.
+A clean clone runs the JVM checks and can build the experimental Android IME with synthetic FLM1 fixtures. The recovered Java bindings, native libraries, vendor packs, baseline Russian spelling index and the two implementations under provenance review (EditorComposer and TouchClassifier) stay local. Keep device reports, traces and extracted materials out of Git.
 
 The root includes `:app` and `:engine:legacy` when the required local inputs are present. On an existing private development checkout, use `./gradlew --offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:verifyDebugArtifact`. No Gradle task downloads private inputs.
+
+## Experimental Android IME
+
+Use the pinned Android SDK and Gradle toolchain and Python 3.11+. Select the `kotlinDebug` build variant in Android Studio. It installs as `com.flexyboard.app.kotlin` alongside the baseline `com.flexyboard.app`.
+
+```sh
+./gradlew --offline --no-daemon -PkotlinEngineOnly :app:verifyKotlinDebugArtifact :app:testKotlinDebugUnitTest :app:lintKotlinDebug
+```
+
+`-PkotlinEngineOnly` excludes the legacy project even in a checkout with private materials. The default models are generated from the tracked EN/RU fixtures. For local A/B testing, add `-PlocalFullModels` to package the pinned Tatoeba/ESDB/Goudron FLM1 files prepared in the section below. The resulting APK contains locally licensed research data and stays local. Both modes produce `app/build/outputs/apk/kotlinDebug/app-kotlinDebug.apk`. Build the full and fixture versions in separate working directories to retain both APKs.
+
+The verification task checks FLM1 digests, DEX class descriptors and packaged libraries. The AndroidX graphics library supplies the sole native shared object in this variant. The Kotlin engine and editor adapter use Kotlin/JVM APIs.
 
 ## Full-size language model experiment
 

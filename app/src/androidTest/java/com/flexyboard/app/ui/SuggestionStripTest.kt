@@ -6,7 +6,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.flexyboard.app.engine.Candidate
 import com.flexyboard.app.engine.CandidateChannel
 import com.flexyboard.app.engine.PressPosition
-import com.flexyboard.app.engine.legacy.PredictionDecoder
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -85,12 +84,6 @@ class SuggestionStripTest {
             assertTrue(centers(strip).last().first > initial.last().first)
             assertTrue(actions.isEmpty())
         }
-    }
-
-    @Test fun nextWordDecoderPreservesSparseNativeIndices() {
-        val words = PredictionDecoder.nextWords("""{"highlightEventNWP":{"nwp":["alpha",null,"","alpha",7,"beta"]}}""")
-        assertEquals(listOf(0, 3, 5), words.map { it.nativeIndex })
-        assertEquals(listOf("alpha", "alpha", "beta"), words.map { it.text })
     }
 
     private fun withStrip(

@@ -142,7 +142,21 @@ class LanguageRegistry(context: Context) {
     private val store = PackStore(File(app.filesDir, "languages")) { tag -> app.assets.open("packs/$tag.jet") }
 
     fun prepare(tag: String) = store.prepare(Languages.get(tag))
-    fun verifyBundled(tag: String) = store.verifyBundled(Languages.get(tag))
+    fun verifyBundled(tag: String): Boolean {
+        Languages.get(tag)
+        if (!com.flexyboard.app.BuildConfig.KOTLIN_ENGINE) return store.verifyBundled(Languages.get(tag))
+        val hash = app.assets.open("flm/" + tag + ".sha256").bufferedReader().use { it.readLine() }
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(64 * 1024)
+        app.assets.open("flm/" + tag + ".flm").use { input ->
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                digest.update(buffer, 0, count)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) } == hash
+    }
     fun importPinned(tag: String, input: () -> InputStream, checkCancelled: () -> Unit) =
         store.install(Languages.get(tag), input, checkCancelled)
 

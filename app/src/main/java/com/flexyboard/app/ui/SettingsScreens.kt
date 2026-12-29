@@ -48,6 +48,8 @@ internal fun Typing(
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     SettingGroup(stringResource(R.string.section_correction)) {
         InputSwitch(R.string.autocorrection, settings.autocorrection, InputToggle.AUTOCORRECTION, edit)
+        if (com.flexyboard.app.BuildConfig.KOTLIN_ENGINE)
+            InputSwitch(R.string.safer_correction, settings.saferCorrection, InputToggle.SAFER_CORRECTION, edit)
         SettingSwitch(
             stringResource(R.string.backspace_undo), settings.backspaceUndo,
             onChange = { edit(SettingsEdit.Input(InputToggle.BACKSPACE_UNDO, it)) },

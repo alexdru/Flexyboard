@@ -23,7 +23,13 @@ class InputRouter(private val session: EngineSession, private val language: (Boo
     internal var onSecondaryHold: (KeyShape) -> Boolean = { false }
     internal var onSecondaryGesture: (Gesture) -> Boolean = { false }
     internal var onCancelSecondary: () -> Boolean = { false }
-    override fun cancelHold() = onCancelSecondary()
+    internal var hasSecondaryPopup = false
+    internal val touchVersion get() = session.withDriver { it.touchVersion }
+    internal val ownerGeneration get() = session.generation
+    override fun cancelHold(): Boolean {
+        hasSecondaryPopup = false
+        return onCancelSecondary()
+    }
 
     internal fun visualHint(key: KeyShape): String? =
         if (settings.appearance.secondaryInput && secondaryAllowed()) {
@@ -44,6 +50,7 @@ class InputRouter(private val session: EngineSession, private val language: (Boo
 
     internal fun openSecondary(key: KeyShape): Boolean {
         if (!onSecondaryHold(key)) return false
+        hasSecondaryPopup = true
         feedback(FeedbackEvent.POPUP_OPEN)
         return true
     }
@@ -106,7 +113,7 @@ class InputRouter(private val session: EngineSession, private val language: (Boo
             GestureType.DRAG -> { hover(key); return true }
             GestureType.UP -> { hover(null); return false }
             GestureType.DOUBLE_TAP -> {
-                if (key?.type in TouchClassifier.SHIFT_TYPES) {
+                if (key?.type in SHIFT_KEY_TYPES) {
                     session.withDriver { it.capitalize(2); feedback(FeedbackEvent.ACTION) }; return true
                 }
                 return false
@@ -126,7 +133,7 @@ class InputRouter(private val session: EngineSession, private val language: (Boo
                     return false
                 }
                 if (key != null && openSecondary(key)) return false
-                return key?.type in TouchClassifier.SHIFT_TYPES
+                return key?.type in SHIFT_KEY_TYPES
             }
             GestureType.REPEAT -> {
                 if (tap(gesture) && key?.type == 6) feedback(FeedbackEvent.DELETE_REPEAT)

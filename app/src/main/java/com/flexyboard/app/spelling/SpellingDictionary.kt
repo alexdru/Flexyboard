@@ -20,7 +20,7 @@ internal data class SpellingToken(val start: Int, val length: Int, val word: Spe
 
 /** Spell checking is independent of the typing model and never records a query. */
 internal class SpellingDictionary(
-    private val lexicon: (SpellingLanguage) -> SpellingLexicon?,
+    private val lexicon: (SpellingLanguage) -> SpellingVocabulary?,
     private val personal: Map<SpellingLanguage, Set<String>> = emptyMap()
 ) {
     fun check(word: String, limit: Int, cancelled: () -> Boolean = { false }): SpellingWord {

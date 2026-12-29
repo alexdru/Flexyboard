@@ -71,19 +71,19 @@ object StandardLayouts {
             KeyboardPage.LETTERS to listOf(
                 KeyRow(letters(rows[0])), KeyRow(letters(rows[1])),
                 KeyRow(listOf(shift) + letters(rows[2]) + delete),
-                KeyRow(listOf(numbers, emoji, switch, space, enter)),
+                KeyRow(listOf(numbers, switch, emoji, space, enter)),
             ),
             KeyboardPage.SYMBOLS to listOf(
                 KeyRow(symbols("1234567890")), KeyRow(symbols("@#%&*-+()")),
                 KeyRow(listOf(more) + symbols("!?.,:;") +
                     if (language == InputLanguage.RU) listOf(KeySpec("ъ", "ъ", secondary = listOf("Ъ")), delete)
                     else listOf(delete)),
-                KeyRow(listOf(alphabet, emoji, switch, space, enter)),
+                KeyRow(listOf(alphabet, switch, emoji, space, enter)),
             ),
             KeyboardPage.MORE_SYMBOLS to listOf(
                 KeyRow(symbols("~`|•√π÷×¶∆")), KeyRow(symbols("£¢€¥^°={}")),
                 KeyRow(listOf(numbers) + symbols("_\\[]<>") + delete),
-                KeyRow(listOf(alphabet, emoji, switch, space, enter)),
+                KeyRow(listOf(alphabet, switch, emoji, space, enter)),
             ),
             KeyboardPage.NUMERIC to listOf(
                 KeyRow(symbols("123") + delete), KeyRow(symbols("456") + enter),

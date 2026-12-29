@@ -115,7 +115,7 @@ internal class PackedWords(
 
     fun spelling(id: Int): String {
         val result = ByteArray(length(id))
-        storage.get(pool + offset(id), result, 0, result.size)
+        storage.duplicate().apply { position(pool + offset(id)) }.get(result)
         return String(result, UTF_8)
     }
 
@@ -228,12 +228,29 @@ class LanguagePack private constructor(
                 val length = Files.size(path)
                 require(length in HEADER.toLong()..MAX_BYTES.toLong()) { "Invalid pack size" }
                 val bytes = ByteArray(length.toInt())
-                require(input.readNBytes(bytes, 0, bytes.size) == bytes.size && input.read() == -1)
+                java.io.DataInputStream(input).readFully(bytes)
+                require(input.read() == -1)
                 decode(bytes, expectedSha256)
             }
 
         internal fun decode(bytes: ByteArray, expectedSha256: String? = null): LanguagePack {
             return parse(ByteBuffer.wrap(bytes).asReadOnlyBuffer(), expectedSha256)
+        }
+
+        /** Read the declared, bounded FLM1 byte length before allocating the payload. */
+        fun open(stream: java.io.InputStream, expectedSha256: String): LanguagePack {
+            val header = ByteArray(HEADER)
+            java.io.DataInputStream(stream).let { input ->
+                input.readFully(header)
+                val metadata = ByteBuffer.wrap(header)
+                require(metadata.int == MAGIC)
+                val size = metadata.int
+                require(size in 1..MAX_BYTES - HEADER)
+                val bytes = header.copyOf(HEADER + size)
+                input.readFully(bytes, HEADER, size)
+                require(input.read() == -1)
+                return decode(bytes, expectedSha256)
+            }
         }
 
         /** The verified file must remain immutable for the mapping's lifetime. Replace by renaming a new file. */
@@ -253,7 +270,7 @@ class LanguagePack private constructor(
             hash.update(data.slice())
             require(MessageDigest.isEqual(digest, hash.digest())) { "Corrupt FLM1 payload" }
             if (expectedSha256 != null) {
-                hash.update(data.duplicate().position(0))
+                hash.update(data.duplicate().apply { position(0) })
                 val actual = hash.digest().joinToString("") { "%02x".format(it) }
                 require(expectedSha256 == actual) { "Unexpected pack SHA-256" }
             }

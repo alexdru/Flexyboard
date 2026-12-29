@@ -57,7 +57,8 @@ class SpellingDictionaryTest {
     companion object {
         private val lexicons by lazy {
             SpellingLanguage.entries.associateWith { language ->
-                val path = "src/main/assets/spelling/${language.tag}.lex"
+                val directory = if (language == SpellingLanguage.RUSSIAN) "baseline" else "main"
+                val path = "src/$directory/assets/spelling/${language.tag}.lex"
                 File(path).inputStream().use(SpellingLexicon::read)
             }
         }

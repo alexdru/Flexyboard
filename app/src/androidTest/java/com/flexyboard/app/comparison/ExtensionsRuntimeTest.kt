@@ -26,6 +26,8 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ExtensionsRuntimeTest {
     private val runner: Instrumentation get() = InstrumentationRegistry.getInstrumentation()
+    private val ime get() = android.content.ComponentName(runner.targetContext,
+        com.flexyboard.app.ime.KeyboardService::class.java).flattenToShortString()
     private lateinit var ui: UiAutomation
     private lateinit var activity: ComparisonActivity
     private lateinit var evidence: File
@@ -51,7 +53,7 @@ class ExtensionsRuntimeTest {
             activity = runner.startActivitySync(Intent(runner.targetContext, ComparisonActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as ComparisonActivity
             shell("ime set $fallback")
-            check(shell("ime set com.flexyboard.app/.ime.KeyboardService").contains("selected"))
+            check(shell("ime set $ime").contains("selected"))
             await { activity.hasWindowFocus() }
             runner.runOnMainSync {
                 activity.editor.requestFocus()
@@ -272,7 +274,7 @@ class ExtensionsRuntimeTest {
                 "${it.className} ${bounds(it)} text=${it.text} description=${it.contentDescription} visible=${it.isVisibleToUser} clickable=${it.isClickable} enabled=${it.isEnabled}"
             }
             File(evidence, "failure-tree.txt").writeText(tree)
-            File(evidence, "failure-geometry.txt").writeText(shell("dumpsys activity service com.flexyboard.app/.ime.KeyboardService"))
+            File(evidence, "failure-geometry.txt").writeText(shell("dumpsys activity service $ime"))
             throw failure
         } finally {
             if (previousIme.isNotEmpty() && previousIme != "null") shell("ime set $previousIme")
@@ -312,7 +314,7 @@ class ExtensionsRuntimeTest {
                     haptics = it.haptics.copy(enabled = true))
             }
             shell("ime set $fallback")
-            check(shell("ime set com.flexyboard.app/.ime.KeyboardService").contains("selected"))
+            check(shell("ime set $ime").contains("selected"))
             await { fixture.hasWindowFocus() }
             fun showEditor() {
                 runner.runOnMainSync {
@@ -401,7 +403,7 @@ class ExtensionsRuntimeTest {
             ) }
             activity = runner.startActivitySync(Intent(app, ComparisonActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as ComparisonActivity
-            check(shell("ime set com.flexyboard.app/.ime.KeyboardService").contains("selected"))
+            check(shell("ime set $ime").contains("selected"))
             await { activity.hasWindowFocus() }
             runner.runOnMainSync {
                 activity.editor.requestFocus()
@@ -418,7 +420,11 @@ class ExtensionsRuntimeTest {
             find("ь", "Ь")
             ui.waitForIdle(350, 5000)
             val soft = bounds(find("ь", "Ь"))
-            find("ъ", "Ъ")
+            if (com.flexyboard.app.BuildConfig.KOTLIN_ENGINE) {
+                assertFalse(ui.windows.filter { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+                    .mapNotNull { it.root }.asSequence().flatMap(::nodes)
+                    .any { it.isClickable && it.text?.toString()?.equals("ъ", ignoreCase = true) == true })
+            } else find("ъ", "Ъ")
             screenshot("russian-letters-amoled")
             val down = SystemClock.uptimeMillis()
             fun motion(action: Int, at: Rect) {
@@ -482,7 +488,7 @@ class ExtensionsRuntimeTest {
             saved.snippets { it + snippet }
             activity = runner.startActivitySync(Intent(app, ComparisonActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as ComparisonActivity
-            check(shell("ime set com.flexyboard.app/.ime.KeyboardService").contains("selected"))
+            check(shell("ime set $ime").contains("selected"))
             await { activity.hasWindowFocus() }
             runner.runOnMainSync {
                 activity.editor.requestFocus()
@@ -571,7 +577,7 @@ class ExtensionsRuntimeTest {
         }
     }
 
-    private fun geometry(): List<String> = shell("dumpsys activity service com.flexyboard.app/.ime.KeyboardService")
+    private fun geometry(): List<String> = shell("dumpsys activity service $ime")
         .lineSequence().map(String::trim).filter {
             it.startsWith("Flexyboard geometry:") || it.startsWith("FLKey ") ||
                 it.startsWith("ExtensionBarView @") || it.startsWith("KeyboardPanel @") ||

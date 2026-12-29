@@ -55,7 +55,14 @@ class JvmPersonalStore(file: Path) : PersonalStore {
 
     private fun read(): PersonalSnapshot {
         val bytes = try {
-            Files.newInputStream(file).use { it.readNBytes(MAX_BYTES + 1) }
+            val size = Files.size(file)
+            if (size !in 12L..MAX_BYTES.toLong()) throw CorruptPersonalStore()
+            val result = ByteArray(size.toInt())
+            DataInputStream(Files.newInputStream(file)).use {
+                it.readFully(result)
+                if (it.read() != -1) throw CorruptPersonalStore()
+            }
+            result
         } catch (_: NoSuchFileException) {
             return PersonalSnapshot()
         }

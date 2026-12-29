@@ -1,6 +1,8 @@
 package com.flexyboard.app.ui
 
 import android.view.inputmethod.EditorInfo
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,6 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.InterceptPlatformTextInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.flexyboard.app.R
@@ -42,6 +45,7 @@ import com.flexyboard.app.engine.Languages
 import com.flexyboard.app.engine.MAX_WORD_LENGTH
 import com.flexyboard.app.engine.WordOrigin
 import com.flexyboard.app.ui.theme.Design
+import java.io.IOException
 
 /** Keep text entered into settings out of whichever IME is handling these fields. */
 @Composable
@@ -84,6 +88,42 @@ internal fun PersonalDictionaryScreen(
     val busy = current == null || current.busy
     val enabled = !busy && !current.error
     val activeSelection = remember(selected, all) { selected.filter { it in all }.toHashSet() }
+    val resolver = LocalContext.current.contentResolver
+    var transferTag by rememberSaveable { mutableStateOf(activeTag) }
+    val exportWords = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        val language = transferTag
+        if (uri != null) actions.dictionary(language) { dictionary ->
+            val bytes = buildString {
+                appendLine("Flexyboard-words-v1 " + language)
+                dictionary.entries().filterValues { it == WordOrigin.MANUAL }.keys.sorted().forEach { appendLine(it) }
+            }
+            resolver.openOutputStream(uri, "wt")?.bufferedWriter(Charsets.UTF_8)?.use { it.write(bytes) }
+                ?: throw IOException("Document unavailable")
+            null
+        }
+    }
+    val importWords = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val language = transferTag
+        if (uri != null) actions.dictionary(language) { dictionary ->
+            val data = resolver.openInputStream(uri)?.use { stream ->
+                val buffer = ByteArray(4096)
+                val output = java.io.ByteArrayOutputStream()
+                while (output.size() <= 256 * 1024) {
+                    val read = stream.read(buffer)
+                    if (read < 0) break
+                    output.write(buffer, 0, read)
+                }
+                output.toByteArray()
+            }
+                ?: throw IOException("Document unavailable")
+            if (data.size > 256 * 1024) DictionaryResult.INVALID
+            else {
+                val lines = data.decodeToString().lineSequence().iterator()
+                if (!lines.hasNext() || lines.next() != "Flexyboard-words-v1 " + language) DictionaryResult.INVALID
+                else dictionary.importManual(lines.asSequence().filter { it.isNotBlank() }.toSet())
+            }
+        }
+    }
     LazyColumn(Modifier.fillMaxSize()) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(Design.gap)) {
@@ -118,9 +158,18 @@ internal fun PersonalDictionaryScreen(
                 TextButton(enabled = enabled && all.isNotEmpty(), onClick = { selecting = true }) {
                     Text(stringResource(R.string.dictionary_select))
                 }
-                TextButton(enabled = enabled && all.isNotEmpty(), onClick = { deletion = "all" }) {
+                TextButton(enabled = enabled && (all.isNotEmpty() || com.flexyboard.app.BuildConfig.KOTLIN_ENGINE),
+                    onClick = { deletion = "all" }) {
                     Text(stringResource(R.string.dictionary_clear))
                 }
+                TextButton(enabled = enabled && WordOrigin.MANUAL in all.values, onClick = {
+                    transferTag = tag
+                    exportWords.launch("flexyboard-words-" + tag + ".txt")
+                }) { Text(stringResource(R.string.dictionary_export)) }
+                if (com.flexyboard.app.BuildConfig.KOTLIN_ENGINE) TextButton(enabled = enabled, onClick = {
+                    transferTag = tag
+                    importWords.launch(arrayOf("text/plain"))
+                }) { Text(stringResource(R.string.dictionary_import)) }
             }
         }
         BodyNote(stringResource(R.string.dictionary_word_count, all.size))

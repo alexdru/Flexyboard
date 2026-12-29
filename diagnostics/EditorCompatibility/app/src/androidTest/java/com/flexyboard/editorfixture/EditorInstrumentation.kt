@@ -38,6 +38,10 @@ class EditorInstrumentation : Instrumentation() {
     private var extensionsSuite = false
     private var savedTextSuite = false
     private var spellingSuite = false
+    private var kotlinSmoke = false
+    private val imePackage get() = if (kotlinSmoke) "com.flexyboard.app.kotlin" else "com.flexyboard.app"
+    private val imeComponent get() = if (kotlinSmoke) "$imePackage/com.flexyboard.app.ime.KeyboardService"
+        else "$imePackage/.ime.KeyboardService"
     override fun onCreate(arguments: Bundle?) {
         landscape = arguments?.getString("landscape") == "true"
         subtypeSuite = arguments?.getString("suite") == "subtype"
@@ -59,7 +63,9 @@ class EditorInstrumentation : Instrumentation() {
         burstSuite = arguments?.getString("suite") == "cursor-burst"
         largeOffsetSuite = arguments?.getString("suite") == "large-offset"
         moderateDocument = arguments?.getString("suite") == "moderate-document"
+        kotlinSmoke = arguments?.getString("suite") == "kotlin-smoke"
         runName = arguments?.getString("run", "unspecified") ?: "unspecified"
+        if (kotlinSmoke) require(runName.matches(Regex("[a-zA-Z0-9-]+")))
         start()
     }
     private fun main(block: () -> Unit) {
@@ -217,7 +223,7 @@ class EditorInstrumentation : Instrumentation() {
         try {
             check(android.os.Build.HARDWARE == "ranchu")
             check(android.provider.Settings.Secure.getString(targetContext.contentResolver,
-                "default_input_method").startsWith("com.flexyboard.app/"))
+                "default_input_method").startsWith("$imePackage/"))
             uiAutomation.serviceInfo = uiAutomation.serviceInfo.apply {
                 flags = flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
             }
@@ -234,7 +240,7 @@ class EditorInstrumentation : Instrumentation() {
             var languagePrepared = false
             var previousPlain: android.widget.EditText? = null
             var previousText: String? = null
-            val editors = if (extensionsSuite || savedTextSuite) listOf("text", "compose", "compose-state", "web-input")
+            val editors = if (kotlinSmoke || extensionsSuite || savedTextSuite) listOf("text", "compose", "compose-state", "web-input")
                 else if (largeOffsetSuite) listOf("large-offset") else if (burstSuite) listOf("text", "compose", "compose-state") else if (enterSuite || moderateDocument) listOf("text", "multiline", "compose", "compose-state", "web-input", "web-area", "web-editable") else if (extractionSuite) listOf("selection", "partial", "partial-zero", "null-extracted", "invalid-extracted", "outside-fragment", "selected-null") else if (privateProcess) listOf("password", "visible-password", "web-password", "no-learning", "prefix-after-private") else if (semanticsSuite) listOf("text", "compose", "compose-state", "web-input", "web-area", "web-editable") else if (russian) listOf("text", "multiline", "selection", "partial", "null-extracted",
                 "no-suggestions", "email", "url", "compose", "compose-state", "web-input", "web-area", "web-editable")
                 else listOf("text", "multiline", "selection", "partial", "partial-zero", "null-extracted",
@@ -295,7 +301,8 @@ class EditorInstrumentation : Instrumentation() {
                     SystemClock.sleep(50)
                 }
                 val bounds = checkNotNull(measuredBounds) { "No stable measured panel: $kind" }
-                val active = JSONObject(shell("run-as com.flexyboard.app cat files/keyboard-settings.json")).getString("active")
+                val active = if (kotlinSmoke) "en-US"
+                    else JSONObject(shell("run-as $imePackage cat files/keyboard-settings.json")).getString("active")
                 val targetLanguage = if (russian) "ru-RU" else "en-US"
                 if (active != targetLanguage) {
                     // Preserve failure evidence, then restore the prerequisite for the next editor case.
@@ -350,7 +357,7 @@ class EditorInstrumentation : Instrumentation() {
                 }
                 val initialLength = readCurrent(activity, kind).length
                 if (moderateDocument) check(initialLength == document.length)
-                val fieldDump = shell("dumpsys activity service com.flexyboard.app/.ime.KeyboardService")
+                val fieldDump = shell("dumpsys activity service $imeComponent")
                 val editorFlags = Regex("inputType=0x([0-9a-fA-F]+) imeOptions=0x([0-9a-fA-F]+)").find(fieldDump)
                 val initialOffsets = Regex("initialSelStart=(-?[0-9]+) initialSelEnd=(-?[0-9]+)").find(fieldDump)
                 val privateField = kind in listOf("password", "visible-password", "web-password", "no-learning")
@@ -425,6 +432,35 @@ class EditorInstrumentation : Instrumentation() {
                 if (kind == "compose-state") {
                     row.remove("composingStart"); row.remove("composingEnd")
                     row.put("composing", "UNOBSERVABLE")
+                }
+                if (kotlinSmoke) {
+                    val space = nativeKeys(bounds).single { it.type == 5 }
+                    val x = bounds.left + space.x
+                    val y = bounds.top + space.y
+                    val down = SystemClock.uptimeMillis()
+                    fun trackpad(action: Int, at: Float) {
+                        val motion = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, at, y, 0)
+                        motion.source = android.view.InputDevice.SOURCE_TOUCHSCREEN
+                        try { check(uiAutomation.injectInputEvent(motion, true)) } finally { motion.recycle() }
+                    }
+                    trackpad(MotionEvent.ACTION_DOWN, x)
+                    try {
+                        SystemClock.sleep(450)
+                        for (step in 1..4) trackpad(MotionEvent.ACTION_MOVE, x - step * bounds.width() * .025f)
+                    } finally {
+                        trackpad(MotionEvent.ACTION_UP, x - bounds.width() * .1f)
+                    }
+                    uiAutomation.waitForIdle(250, 5000)
+                    var caret = -1
+                    if (activity.web != null) caret = webSelection(activity).getInt(1)
+                    else main { caret = activity.plain?.selectionEnd ?: activity.composeValue.selection.end }
+                    val unchanged = readCurrent(activity, kind) == typedSnapshot
+                    row.put("trackpadTextUnchanged", unchanged).put("trackpadCaret", caret)
+                    val pass = row.optBoolean("fixtureMatches") && row.optInt("selectionStart") == fixture.length &&
+                        row.optInt("selectionEnd") == fixture.length && unchanged && caret in 0 until fixture.length
+                    row.put("status", if (pass) "PASS" else "FAIL")
+                    failed = failed || !pass
+                    continue
                 }
                 if (activity.plain != null) {
                     val probe = compatibilityProbe()
@@ -814,8 +850,10 @@ class EditorInstrumentation : Instrumentation() {
                 row.put("status", if (pass) "PASS_SMOKE" else "FAIL")
                 failed = failed || !pass
             }
-            privacyAfterTransitions = privateWordAbsentFromPreferences()
-            failed = failed || !privacyAfterTransitions
+            if (!kotlinSmoke) {
+                privacyAfterTransitions = privateWordAbsentFromPreferences()
+                failed = failed || !privacyAfterTransitions
+            }
             main { activity.finish() }
         } catch (error: Throwable) {
             failed = true
@@ -828,7 +866,7 @@ class EditorInstrumentation : Instrumentation() {
             cancel.source = android.view.InputDevice.SOURCE_TOUCHSCREEN
             try { uiAutomation.injectInputEvent(cancel, true) } finally { cancel.recycle() }
         }
-        File(targetContext.getExternalFilesDir(null), if (savedTextSuite) "saved-text.json" else if (extensionsSuite) "extensions.json" else if (moderateDocument) "moderate-document.json" else if (largeOffsetSuite) "large-offset.json" else if (burstSuite) "cursor-burst.json" else if (pinnedEnterSuite) "enter-contract.json" else if (freshEnterSuite) "enter-fresh.json" else if (enterSuite) "enter.json" else if (extractionSuite) "extraction.json" else if (privateProcess) "private-process.json" else if (semanticsSuite) "semantics.json" else if (russian) "russian.json" else "compatibility.json").writeText(
+        File(targetContext.getExternalFilesDir(null), if (kotlinSmoke) "$runName-kotlin-smoke.json" else if (savedTextSuite) "saved-text.json" else if (extensionsSuite) "extensions.json" else if (moderateDocument) "moderate-document.json" else if (largeOffsetSuite) "large-offset.json" else if (burstSuite) "cursor-burst.json" else if (pinnedEnterSuite) "enter-contract.json" else if (freshEnterSuite) "enter-fresh.json" else if (enterSuite) "enter.json" else if (extractionSuite) "extraction.json" else if (privateProcess) "private-process.json" else if (semanticsSuite) "semantics.json" else if (russian) "russian.json" else "compatibility.json").writeText(
             JSONObject().put("run", runName).put("rows", rows).put("privacyAfterTransitions", privacyAfterTransitions)
                 .put("unexpectedLanguageTransitions", unexpectedLanguageTransitions).put("complete", !failed).toString(2))
         finish(if (failed) 0 else -1, Bundle().apply { putBoolean("complete", !failed) })
@@ -991,7 +1029,7 @@ class EditorInstrumentation : Instrumentation() {
     }
     private data class NativeKey(val type: Int, val x: Float, val y: Float)
     private fun nativeKeys(bounds: android.graphics.Rect): List<NativeKey> {
-        val dump = shell("dumpsys activity service com.flexyboard.app/.ime.KeyboardService")
+        val dump = shell("dumpsys activity service $imeComponent")
         val geometry = checkNotNull(Regex("native=([0-9.]+) x ([0-9.]+)").find(dump)) {
             "Missing native geometry"
         }

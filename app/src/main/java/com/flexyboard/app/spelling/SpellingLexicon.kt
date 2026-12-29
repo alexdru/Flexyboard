@@ -5,12 +5,16 @@ import java.io.IOException
 import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
+internal fun interface SpellingVocabulary {
+    operator fun contains(word: String): Boolean
+}
+
 /** Immutable front-coded inventory. Every 32nd word starts a searchable block. */
 internal class SpellingLexicon private constructor(
     private val offsets: IntArray,
     private val forms: ByteArray
-) {
-    operator fun contains(word: String): Boolean {
+) : SpellingVocabulary {
+    override fun contains(word: String): Boolean {
         val key = word.toByteArray(Charsets.UTF_8)
         var low = 0
         var high = offsets.lastIndex

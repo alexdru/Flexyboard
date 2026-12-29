@@ -14,11 +14,10 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Flexyboard"
 
-// Android is available in the local development tree with its private inputs.
-val localAndroid = listOf(
-    "app/build.gradle.kts",
-    "app/src/main/java/com/flexyboard/app/ime/KeyboardService.kt",
-    "app/src/main/assets/spelling/ru.lex",
+val localLegacy = !providers.gradleProperty("kotlinEngineOnly").isPresent && listOf(
+    "app/src/baseline/java/com/flexyboard/app/editor/EditorComposer.kt",
+    "app/src/baseline/java/com/flexyboard/app/input/TouchClassifier.kt",
+    "app/src/baseline/assets/spelling/ru.lex",
     "engine/legacy/build.gradle.kts",
     "engine/legacy/src/main/java/com/syntellia/fleksy/api/FleksyAPI.java",
     "engine/legacy/src/main/jniLibs/arm64-v8a/libFleksy.so",
@@ -27,6 +26,5 @@ val localAndroid = listOf(
     "research/comparison/fixtures/scenarios.json",
 ).all { file(it).isFile }
 
-if (localAndroid) {
-    include(":app", ":engine:legacy")
-}
+if (localLegacy || providers.gradleProperty("kotlinEngineOnly").isPresent) include(":app")
+if (localLegacy) include(":engine:legacy")
