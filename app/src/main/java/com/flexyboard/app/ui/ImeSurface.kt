@@ -1,6 +1,7 @@
 package com.flexyboard.app.ui
 
 import android.content.Context
+import android.graphics.Insets
 import android.view.View
 import android.view.WindowInsets
 import android.widget.FrameLayout
@@ -11,7 +12,7 @@ import com.flexyboard.app.ui.theme.AppearanceTokens
 import com.flexyboard.app.ui.theme.isShortLandscape
 
 /** Owns navigation clearance, outside the native panel coordinate system. */
-class ImeSurface(context: Context) : LinearLayout(context) {
+class ImeSurface(context: Context, private val enforceNavigationContrast: (Boolean) -> Unit) : LinearLayout(context) {
     private var colors = AppearanceTokens.fallback(false)
     private var isDark = false
     private var trackpadTitle = context.getString(com.flexyboard.app.R.string.trackpad_title)
@@ -170,25 +171,29 @@ class ImeSurface(context: Context) : LinearLayout(context) {
         try { super.onMeasure(widthMeasureSpec, heightMeasureSpec) }
         finally { params.height = requested }
     }
-    override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
-        updateNavigationBars()
-        requestLayout()
-        return super.onApplyWindowInsets(insets)
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        requestApplyInsets()
     }
-    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
-        super.onLayout(changed, l, t, r, b)
-        val insets = rootWindowInsets?.getInsets(WindowInsets.Type.navigationBars() or
+
+    override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
+        // The input view fills its frame. These insets are dispatched after any parent offsets.
+        // Reserve the IME navigation caption even while its visibility is changing on show.
+        val clearance = insets.getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars() or
             WindowInsets.Type.tappableElement() or WindowInsets.Type.displayCutout() or WindowInsets.Type.captionBar())
-            ?: return
-        getLocationInWindow(locationInWindow)
-        val clearance = NavigationClearance.calculate(rootView.width, rootView.height,
-            locationInWindow[0], locationInWindow[1], width, height, insets.left, insets.right, insets.bottom)
         if (paddingLeft != clearance.left || paddingRight != clearance.right || paddingBottom != clearance.bottom) {
             canvasPanel?.cancelInput()
             setPadding(clearance.left, 0, clearance.right, clearance.bottom)
-            // A new wrap-content IME window height must be measured outside this layout pass.
-            post { requestLayout() }
         }
+        updateNavigationBars()
+        val navigation = insets.getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars())
+        val caption = insets.getInsetsIgnoringVisibility(WindowInsets.Type.captionBar())
+        val gestures = insets.getInsetsIgnoringVisibility(WindowInsets.Type.systemGestures())
+        // The IME caption and side back gestures identify the transparent gesture navigation area.
+        // When Android reserves a button bar, allow its own contrast scrim.
+        val hasBackGestures = gestures.left > navigation.left || gestures.right > navigation.right
+        enforceNavigationContrast(navigation != Insets.NONE && caption.bottom == 0 && !hasBackGestures)
+        return super.onApplyWindowInsets(insets)
     }
     internal fun setTouchableRegion(region: android.graphics.Region) {
         getLocationInWindow(locationInWindow)

@@ -224,7 +224,13 @@ class KeyboardService : InputMethodService() {
         panel?.cancelInput()
         resetAccessibilityOwner()
         val ui = com.flexyboard.app.ui.AppLocales.context(this, settings.legacyAppLanguage)
-        val layout = com.flexyboard.app.ui.ImeSurface(ui)
+        val layout = com.flexyboard.app.ui.ImeSurface(ui) { enforceContrast ->
+            window?.window?.let { imeWindow ->
+                if (imeWindow.isNavigationBarContrastEnforced != enforceContrast) {
+                    imeWindow.isNavigationBarContrastEnforced = enforceContrast
+                }
+            }
+        }
         surface = layout
         val tools = ExtensionBarView(ui, extensionPages, ::editorLease, ::extensionControls, ::onExtensionPage,
             onLanguageMotion = { event ->
